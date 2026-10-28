@@ -1,0 +1,45 @@
+# Dependencies and generated Expo/native builds
+node_modules/
+.expo/
+dist/
+web-build/
+build/
+coverage/
+/android/
+/ios/
+expo-env.d.ts
+*.tsbuildinfo
+
+# Secrets: commit only the documented placeholder template
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.p8
+*.mobileprovision
+*.keystore
+*.jks
+credentials.json
+/google-services.json
+/GoogleService-Info.plist
+
+# Local tools, caches, diagnostic output and OS files
+.work/
+.taste-skill/
+.impeccable/
+.cache/
+.npm/
+.supabase/
+supabase/.temp/
+supabase/.branches/
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

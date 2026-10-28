@@ -1,0 +1,19 @@
+# Changelog
+
+Use semantic versioning once releases begin. Unreleased changes do not imply deployed functionality.
+
+## Unreleased
+
+### Added
+
+- M0 private repository foundation, contribution rules, issue and PR templates, and owner mapping.
+- Minimal Expo SDK 58 baseline for Android/iOS/web configuration and web export validation.
+- Typed public configuration validation with missing/invalid setup feedback and boundary tests.
+- Formatting, lint, strict TypeScript, unit/component tests, security checks and GitHub Actions workflows.
+- Architecture, setup, database, design, deployment, testing, and governance documentation.
+
+### Limitations
+
+- Hosted Supabase, EAS, signing and production hosting are not provisioned.
+- App features and complete branding are future milestones.
+- Private branch rulesets and GitHub's advanced scanning features are unavailable under the verified repository capabilities; manual policies are documented.

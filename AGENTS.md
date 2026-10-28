@@ -1,0 +1,30 @@
+# Paninda working rules
+
+Read this file, [the exact GitHub specification](docs/specifications/github-initialization.md), and [the master brief](docs/specifications/master-project.md) before changing the project. The exact GitHub specification resolves overlapping repository settings in the master brief. The user's current instructions take precedence.
+
+## Milestone scope
+
+Work incrementally. M0 establishes governance and the smallest runnable Expo baseline needed to validate CI; M1 expands the application scaffold. Do not treat the baseline screen as completed product design or authentication. Continue into a new milestone only when the user authorizes it. Track evidence and external limitations in `docs/m0-verification.md` and subsequent milestone reports.
+
+## Repository workflow
+
+- Inspect `git status`, branch, and remotes before editing. Preserve unrelated work.
+- The intended remote is the private `https://github.com/jonvincentdin/paninda` repository.
+- `main` is the primary branch. After the first bootstrap commit, use short-lived branches and pull requests with Conventional Commit messages.
+- Follow [the GitHub workflow](docs/github-workflow.md). Verify checks on the latest PR commit before a squash merge. Never bypass a failing check or force-push a shared branch.
+- Keep the repository private. Do not publish or deploy without authorization.
+- Do not invent account handles, signing identities, application identifiers, licenses, test results, or external service configuration.
+
+## Implementation and security
+
+- Use npm and the committed lockfile, Node 24, strict TypeScript, Expo Router and Expo-compatible dependencies.
+- In PowerShell, use `npm.cmd` / `npx.cmd` if script execution policy blocks npm shims.
+- Keep secrets out of source, logs, issues, screenshots, and `EXPO_PUBLIC_*`. Only public Supabase URLs and publishable keys belong in client configuration.
+- Docker is optional. The agreed normal backend workflow uses hosted Supabase; no backend has been provisioned by M0.
+- All shop-scoped permissions must ultimately be enforced by RLS and trusted server operations. Client visibility is not authorization.
+- Do not implement product transactions or migrations before their milestone and documented data-integrity rules.
+- Follow the Midnight Market brand in the brief. Use “Saved Stores.” Preserve readable mobile layouts, keyboard access, screen-reader roles and text scaling.
+
+## Verification
+
+Run appropriate checks before committing: formatting, lint, strict typecheck, tests, Expo compatibility/configuration, web export, security lint and dependency audit. Run `git diff --check` and inspect staged content for secrets and generated artifacts. Report command results, browser checks and native-device checks separately. Fix introduced errors; never weaken a check to hide a failure.

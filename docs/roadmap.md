@@ -1,0 +1,18 @@
+# Milestone roadmap
+
+Follow the user-supplied master specification in order. Deliver real behavior, tests, documentation and accurate limitations at every stage. Obtain authorization before moving beyond the current milestone.
+
+| Milestone | Scope                                                                                                        |
+| --------- | ------------------------------------------------------------------------------------------------------------ |
+| M0        | Inspect tools; initialize private repository, governance, docs, CI and a runnable validation baseline        |
+| M1        | Complete Expo application scaffold, navigation, startup configuration, fonts and initial app assets          |
+| M2        | Midnight Market tokens, reusable accessible components, original branding and responsive visual verification |
+| M3        | Hosted Supabase auth, session lifecycle, schema/migrations, RLS and authorization tests                      |
+| M4        | Shop/product discovery, Saved Stores, identifiers and platform-aware QR entry                                |
+| M5        | Multiple-shop seller management, staff roles, inventory and audit history                                    |
+| M6        | Reservations, state transitions, alternatives, partial fulfillment and concurrency safety                    |
+| M7        | POS, atomic sales, payment-verification boundary and private receipts                                        |
+| M8        | Notifications, retry/recovery and justified offline behavior                                                 |
+| M9        | Cross-platform release validation, security review, deployment and recovery                                  |
+
+The exact repository specification overlaps M1 by requiring runnable scripts and a web build during initialization. M0 includes only the baseline needed to verify those requirements; it does not count the full M1/M2 deliverables as finished.

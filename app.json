@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Paninda",
+    "slug": "paninda",
+    "version": "0.0.0",
+    "scheme": "paninda",
+    "userInterfaceStyle": "light",
+    "platforms": ["android", "ios", "web"],
+    "ios": { "supportsTablet": true },
+    "web": { "bundler": "metro", "output": "static" },
+    "plugins": ["expo-router"],
+    "experiments": { "typedRoutes": true }
+  }
+}

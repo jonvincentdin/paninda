@@ -1,0 +1,12 @@
+node_modules/
+.expo/
+.work/
+.taste-skill/
+dist/
+coverage/
+android/
+ios/
+expo-env.d.ts
+package-lock.json
+docs/specifications/
+*.log
