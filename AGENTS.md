@@ -17,7 +17,7 @@ Work incrementally. M0 establishes governance and the smallest runnable Expo bas
 
 ## Implementation and security
 
-- Use npm and the committed lockfile, Node 24, strict TypeScript, Expo Router and Expo-compatible dependencies.
+- Use npm and the committed lockfile, Node 24, strict TypeScript, Expo Router and Expo-compatible dependencies. npm 11.17 is the workstation/CI baseline; npm 12 is supported for automated dependency maintenance.
 - In PowerShell, use `npm.cmd` / `npx.cmd` if script execution policy blocks npm shims.
 - Keep secrets out of source, logs, issues, screenshots, and `EXPO_PUBLIC_*`. Only public Supabase URLs and publishable keys belong in client configuration.
 - Docker is optional. The agreed normal backend workflow uses hosted Supabase; no backend has been provisioned by M0.

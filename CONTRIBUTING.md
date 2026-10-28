@@ -24,6 +24,8 @@ Private-repository rulesets are currently blocked by the account plan. The workf
 
 Use Node 24 and npm with `package-lock.json`. Prefer `npx.cmd expo install <package>` for native dependencies and inspect compatibility before updates. Keep dependencies minimal. Never use forced upgrades or disable strict typing, tests, lint rules, or security checks just to obtain a green build.
 
+Dependabot's npm version updates stay within declared package ranges (`lockfile-only`) to preserve Expo's peer-version matrix. Each week, also review `npm.cmd outdated`, security alerts and Expo release guidance; update pinned direct packages or SDK versions in a dedicated reviewed PR with full checks. npm 11.17 is the standard local/CI version; npm 12 is supported for the hosted updater. `engine-strict` remains enabled.
+
 Commit no real `.env` files, signing material, tokens, generated bundles, local logs or customer data. `.env.example` contains placeholders only. Do not add a license or change repository visibility without the owner's decision.
 
 ## Database changes
