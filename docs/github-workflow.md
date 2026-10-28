@@ -8,6 +8,8 @@ Topics: `expo`, `react-native`, `typescript`, `supabase`, `postgresql`, `mobile-
 
 Squash merging is enabled. Merge commits and rebase merges are disabled. Merged head branches are automatically deleted. Actions default to read-only contents; workflow-generated PR approvals are disabled. Dependencies and GitHub Actions have weekly Dependabot update configuration. Dependency alerts and automated security fixes were enabled and read back through the API.
 
+The first npm updater exposed npm 12 engine and peer-upgrade conflicts. The npm engine policy now supports npm 11.17–12, while remaining strict. npm version updates use `lockfile-only` to preserve Expo's declared peer ranges; manifest/SDK upgrades require the weekly manual review in CONTRIBUTING.md. Audits and alerts remain active. The first GitHub Actions updater successfully opened separate upgrade proposals.
+
 ## Branch and review policy
 
 `main` is intended to be releasable. Use short-lived `feat/`, `fix/`, `chore/`, `docs/`, `refactor/`, `test/`, or justified `release/` branches. There are no permanent environment branches. The first bootstrap commit is made on `main`; subsequent meaningful changes go through PRs.

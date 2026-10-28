@@ -6,6 +6,8 @@ On 2026-10-28 the workstation had Node 24.19.0, npm 11.17.0, Git 2.55.0, GitHub 
 
 `.nvmrc` documents the Node version. It does not install or activate Node automatically on Windows. Use an existing version manager if you have one, or install the matching official Node version. npm 11 ships with the verified Node installer. Docker and Android Studio are not prerequisites for the agreed workflow.
 
+The accepted npm range is `>=11.17.0 <13` so Dependabot's npm 12 updater can maintain the lockfile. npm 11.17.0 remains the workstation/CI baseline. Node and npm engine checks remain strict; do not bypass them.
+
 ## Existing checkout
 
 ```powershell
