@@ -25,6 +25,10 @@ Work incrementally. M0 establishes governance and the smallest runnable Expo bas
 - Do not implement product transactions or migrations before their milestone and documented data-integrity rules.
 - Follow the Midnight Market brand in the brief. Use “Saved Stores.” Preserve readable mobile layouts, keyboard access, screen-reader roles and text scaling.
 
+## Project design skills
+
+Project-local copies of [Impeccable](.agents/skills/impeccable/SKILL.md) and [Design Taste](.agents/skills/design-taste-frontend/SKILL.md) are installed. Use their relevant workflows for authorized UI work, while preserving the Midnight Market brief and milestone scope. See [skill installation notes](docs/project-skills.md) for provenance, commands and update guidance.
+
 ## Verification
 
 Run appropriate checks before committing: formatting, lint, strict typecheck, tests, Expo compatibility/configuration, web export, security lint and dependency audit. Run `git diff --check` and inspect staged content for secrets and generated artifacts. Report command results, browser checks and native-device checks separately. Fix introduced errors; never weaken a check to hide a failure.

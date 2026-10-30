@@ -29,6 +29,7 @@ credentials.json
 .work/
 .taste-skill/
 .impeccable/
+.agents/skills/impeccable/scripts/bin/
 .cache/
 .npm/
 .supabase/
