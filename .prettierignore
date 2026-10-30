@@ -9,4 +9,5 @@ ios/
 expo-env.d.ts
 package-lock.json
 docs/specifications/
+.agents/skills/
 *.log

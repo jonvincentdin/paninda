@@ -10,6 +10,7 @@ module.exports = defineConfig([
       '.expo/**',
       '.work/**',
       '.taste-skill/**',
+      '.agents/skills/**',
       'expo-env.d.ts',
     ],
   },
