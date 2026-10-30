@@ -2,7 +2,7 @@
 
 ## Source and current scope
 
-The user-supplied master specification is the visual source of truth. M0 has one plain verification screen using a small subset of its colors and platform fallback typography. It is not the finished design system or app landing experience. M1 establishes navigation and font loading; M2 builds reusable tokens, original assets and polished components.
+The user-supplied master specification is the visual source of truth. M1 establishes the app shell, initial tokens, Manrope/Inter loading and an original geometric P/storefront mark. [DESIGN.md](../DESIGN.md) records this implemented foundation. M2 remains responsible for the broader reusable component system and polished product states; it has not started.
 
 ## Required palette
 
@@ -23,7 +23,7 @@ The user-supplied master specification is the visual source of truth. M0 has one
 | Success       | `#386641` | Positive state                             |
 | Warning       | `#925B12` | Warnings                                   |
 
-Headings use Manrope; body and controls use Inter when font loading is implemented. Preserve readable fallbacks during loading. The original mark should use a P/storefront motif; no logo or store icon is falsely presented as final in M0.
+Headings use bundled Manrope 600/700; body and controls use bundled Inter 400/600. System fallbacks remain readable during loading or font failure. The additional secondary text token `#625967` maintains contrast on tinted surfaces; the brief's muted token remains available but is not used indiscriminately. Initial raster assets derive from `assets/branding/paninda-mark.svg`; see asset provenance in `assets/branding/README.md`.
 
 ## Component principles
 
@@ -31,6 +31,6 @@ Keep store identity, product names, prices, quantities and the current shop easy
 
 Use shared tokens for spacing, typography, radii, elevation, breakpoints, touch targets and states once components are built. Check color contrast on the actual foreground/background pairs. Preserve text scaling, safe areas and keyboard focus. Do not use color alone for status. Tables should retain readable text and scroll horizontally where necessary rather than shrinking content.
 
-## Baseline screen check
+## App shell check
 
-The M0 screen answers “What is available in this build?” with an explicit foundation notice. It shows no fabricated customers, products or metrics. Its only action is the real private setup guide. It uses a single column capped at 640px with equal 24px outer gutters, body text at 16px and a 48px-or-larger link target. Inspect it at desktop, tablet and phone widths; record results in M0 verification. System fonts and absence of a final mark are intentional milestone limitations.
+Home presents an explicit preview notice and real navigation destinations, with no fabricated stores, products or metrics. The content column is capped at 1100px with 24px gutters, 16px body text and 48px minimum action targets. Phone tabs have room for wrapped labels. Selected state uses tint and accessibility selection, and browser keyboard focus has a visible outline. Both project-local frontend skills apply from M1 onward; see [the design brief](m1-design-brief.md) and [verification](m1-verification.md).

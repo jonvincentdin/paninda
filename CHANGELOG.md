@@ -6,6 +6,10 @@ Use semantic versioning once releases begin. Unreleased changes do not imply dep
 
 ### Added
 
+- M1 customer-first Home, Saved Stores, seller workspace preview, Settings, preview information and unknown-route recovery.
+- Responsive bottom/side navigation, bundled Manrope/Inter with fallbacks, initial Midnight Market tokens, icon and splash assets.
+- Project-local Impeccable and Design Taste skills, product/design context and browser regression checks.
+
 - M0 private repository foundation, contribution rules, issue and PR templates, and owner mapping.
 - Minimal Expo SDK 58 baseline for Android/iOS/web configuration and web export validation.
 - Typed public configuration validation with missing/invalid setup feedback and boundary tests.

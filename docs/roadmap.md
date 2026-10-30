@@ -16,3 +16,5 @@ Follow the user-supplied master specification in order. Deliver real behavior, t
 | M9        | Cross-platform release validation, security review, deployment and recovery                                  |
 
 The exact repository specification overlaps M1 by requiring runnable scripts and a web build during initialization. M0 includes only the baseline needed to verify those requirements; it does not count the full M1/M2 deliverables as finished.
+
+M1 implements the customer-first scaffold confirmed by the user, with initial brand assets and font/token foundations sufficient for navigation. Evidence and platform limitations are recorded in [M1 verification](m1-verification.md). The user authorized M2 to begin after M1 is committed and pushed; its work is tracked separately.

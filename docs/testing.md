@@ -24,7 +24,13 @@ Configuration tests cover absent values, incomplete pairs, placeholders, malform
 
 Coverage thresholds apply to the configuration module: 90% statements/functions/lines and 85% branches. They are not a claim of application-wide coverage or security completeness. The app is intentionally small at M0.
 
-## CI
+## M1 browser regression
+
+Run `npm.cmd run build:web`, then leave `npm.cmd run preview:web` running on loopback port 4173. In a second terminal run `npm.cmd run test:web`. The project-local Design Taste CDP helper drives an installed Chrome, Edge or Chromium (`CHROME_PATH` can select an executable). It checks 1440, 768, 390 and 320px widths, direct routes, selected tabs, browser Back, unknown-route recovery, visible keyboard focus, action colors, target sizes, overflow, runtime exceptions and blocked-font/reduced-motion navigation. Reports and screenshots are ignored local artifacts under `.work/m1-browser/`.
+
+These checks validate a Chromium browser, not native devices or assistive-technology behavior. Native safe areas, gestures, system text scaling, icons and splash screens still require device acceptance. Component tests cover safe configuration feedback, honest preview states and font loading/failure.
+
+## Hosted checks
 
 `ci.yml` runs quality checks and a web export for PRs and pushes to `main`; coverage is preserved for diagnosis. `security.yml` runs source security lint, npm audit and Gitleaks history scanning for PRs, pushes and weekly. Gitleaks is pinned and checksum-verified; output is redacted. No job needs production credentials, modifies a database or deploys. Record actual GitHub check names and run URLs after the first successful run before configuring required checks.
 

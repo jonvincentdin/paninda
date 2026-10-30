@@ -4,7 +4,9 @@
 
 Paninda uses one Expo SDK 58 project for Android, iOS, and web. Expo Router owns routes; React Native Web renders shared primitives in the browser. Keep screen components focused on presentation and orchestration. Put business validation, data access and platform adapters outside routes.
 
-M0 contains only a foundation screen and a typed, side-effect-free public configuration parser. It does not initialize Supabase, contact a database, authenticate a user, or simulate commerce. A minimal runnable baseline is necessary to make the initialization specification's typecheck, component test and web-export CI jobs real. M1 remains responsible for the full application scaffold and navigation.
+M1 expands the M0 baseline into a customer-first application shell. The root loads fonts and validates public configuration. `(main)` owns Home, Saved Stores, Your store and Settings; `/about` describes the preview and unknown URLs offer recovery. Missing configuration leaves the preview usable; invalid configuration displays a safe setup notice. No Supabase client is initialized, database contacted, user authenticated or commerce simulated.
+
+Shared font and breakpoint hooks keep the server export and initial browser render consistent. The SDK 58 HTML wrapper preserves Expo's server document nodes. Tabs use the router's platform-aware pressable to preserve browser modifier keys and prevent duplicate history entries; web uses full history and native uses tab history. Layout switches to a 224px side rail at 900px and otherwise uses bottom navigation.
 
 | Location               | Responsibility                                                        |
 | ---------------------- | --------------------------------------------------------------------- |

@@ -27,7 +27,7 @@ Work incrementally. M0 establishes governance and the smallest runnable Expo bas
 
 ## Project design skills
 
-Project-local copies of [Impeccable](.agents/skills/impeccable/SKILL.md) and [Design Taste](.agents/skills/design-taste-frontend/SKILL.md) are installed. Use their relevant workflows for authorized UI work, while preserving the Midnight Market brief and milestone scope. See [skill installation notes](docs/project-skills.md) for provenance, commands and update guidance.
+Project-local copies of [Impeccable](.agents/skills/impeccable/SKILL.md) and [Design Taste](.agents/skills/design-taste-frontend/SKILL.md) are installed. The user requires both skills for frontend work from M1 onward. Read and apply their relevant workflows, while preserving the Midnight Market brief and milestone scope. See [skill installation notes](docs/project-skills.md) for provenance, commands and update guidance.
 
 ## Verification
 

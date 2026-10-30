@@ -1,5 +1,7 @@
 # Development setup
 
+M1 opens a customer-first preview without backend credentials. Settings describes connection status; Home remains focused on navigation. To inspect the production web export locally, run `npm.cmd run build:web` and `npm.cmd run preview:web`, then open `http://127.0.0.1:4173`. Run `npm.cmd run test:web` in a second terminal for the Chromium regression suite.
+
 ## Verified workstation
 
 On 2026-10-28 the workstation had Node 24.19.0, npm 11.17.0, Git 2.55.0, GitHub CLI 2.103.2, VS Code 1.143.1, and the ESLint, Prettier, EditorConfig, YAML and Expo Tools extensions. GitHub CLI authenticated as `jonvincentdin` with `repo` and `workflow` scopes. Recheck authentication if pushing fails; do not paste tokens into chat or source.
