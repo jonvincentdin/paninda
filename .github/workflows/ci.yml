@@ -60,10 +60,12 @@ jobs:
           npm run preview:web > /tmp/paninda-web.log 2>&1 &
           preview_pid=$!
           trap 'kill "$preview_pid"' EXIT
-          for attempt in $(seq 1 30); do
-            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then break; fi
+          ready=false
+          for _ in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then ready=true; break; fi
             sleep 1
           done
+          if [ "$ready" != true ]; then cat /tmp/paninda-web.log; exit 1; fi
           npm run test:web
       - name: Preserve browser diagnostics
         if: always()
@@ -71,5 +73,6 @@ jobs:
         with:
           name: browser-verification
           path: .work/m1-browser/
-          if-no-files-found: ignore
+          include-hidden-files: true
+          if-no-files-found: warn
           retention-days: 7
