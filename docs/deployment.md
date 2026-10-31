@@ -34,7 +34,7 @@ Run only the command appropriate to the authorized target. Direct Android testin
 npm.cmd run build:web
 ```
 
-`web.output` is `static`; generated output is `dist/`. For a local preview, serve that directory with a static server, for example `npx.cmd serve dist`. Do not assume a dev-server pass proves the production export.
+`web.output` is `static`; generated output is `dist/`. For a local preview, run `npm.cmd run preview:web`; the repository's loopback-only server resolves clean URLs and unknown routes consistently with the export. Do not assume a dev-server pass proves the production export.
 
 A compatible static host must serve generated HTML and assets over HTTPS. Select and configure the host before deployment. For this static output, configure clean-URL resolution to generated route HTML and a 404 page; do not blindly rewrite every request to `/index.html` as if this were a single-page output. If output mode changes, document and test the new routing contract, refresh and direct deep links.
 

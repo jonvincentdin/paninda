@@ -20,28 +20,37 @@
     "test:ci": "node --test tests/toolchain-compatibility.test.cjs && jest --ci --runInBand --coverage",
     "check:expo": "expo install --check && expo config --type public",
     "build:web": "expo export --platform web",
+    "preview:web": "node scripts/serve-web.cjs",
+    "test:web": "node scripts/check-web.mjs",
     "security:lint": "eslint --config eslint.security.config.js app src --max-warnings=0",
-    "security:audit": "npm audit --audit-level=high"
+    "security:audit": "npm audit --audit-level=high",
+    "assets:generate": "node scripts/generate-brand-assets.cjs"
   },
   "overrides": {
     "zod": "4.6.7"
   },
   "dependencies": {
+    "@expo-google-fonts/inter": "0.4.2",
+    "@expo-google-fonts/manrope": "0.4.3",
     "@supabase/supabase-js": "2.118.0",
     "expo": "~58.0.21",
     "expo-constants": "~58.0.13",
     "expo-dev-client": "~58.0.17",
+    "expo-font": "~58.0.11",
     "expo-linking": "~58.0.15",
     "expo-router": "~58.0.28",
+    "expo-splash-screen": "~58.0.12",
     "expo-status-bar": "~58.0.4",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.1",
     "react-native-safe-area-context": "~5.10.1",
     "react-native-screens": "~4.30.0",
+    "react-native-svg": "15.16.0",
     "react-native-web": "~0.21.4"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
     "@testing-library/react-native": "^14.1.0",
     "@types/jest": "30.0.0",
     "@types/react": "~19.3.0",

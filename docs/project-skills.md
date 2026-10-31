@@ -13,7 +13,7 @@ References, libraries, assets and helper scripts are included as supplied. The I
 
 ## Use
 
-The skills are available to project skill discovery on the next turn. Explicitly request Impeccable or Design Taste when needed. Read the relevant SKILL.md before using its workflow. For Windows, Impeccable provides a `.cmd` launcher:
+The user requires both skills for frontend work from M1 onward; they do not need to request them again. Read the relevant SKILL.md and apply its workflow while preserving milestone scope. For Windows, Impeccable provides a `.cmd` launcher:
 
 ```powershell
 .\.agents\skills\impeccable\scripts\impeccable.cmd context

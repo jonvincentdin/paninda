@@ -1,12 +1,12 @@
 import { render, screen } from '@testing-library/react-native';
 
-import { FoundationScreen } from '../src/components/foundation-screen';
+import { SettingsScreen } from '../src/screens/settings';
 import { readPublicConfig } from '../src/lib/config/public-config';
 
-describe('foundation preview', () => {
+describe('preview configuration settings', () => {
   it('opens with missing configuration and provides a setup guide', async () => {
-    await render(<FoundationScreen config={readPublicConfig({})} />);
-    expect(screen.getByText('Paninda')).toBeTruthy();
+    await render(<SettingsScreen config={readPublicConfig({})} />);
+    expect(screen.getByText('Settings')).toBeTruthy();
     expect(screen.getByText(/Supabase is not configured/)).toBeTruthy();
     expect(
       screen.getByRole('link', { name: 'Open the setup guide' }),
@@ -15,7 +15,7 @@ describe('foundation preview', () => {
 
   it('does not represent configuration as a verified backend connection', async () => {
     await render(
-      <FoundationScreen
+      <SettingsScreen
         config={{
           status: 'ready',
           supabaseUrl: 'https://example.supabase.co',

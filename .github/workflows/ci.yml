@@ -55,3 +55,24 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:web
+      - name: Verify exported browser routes
+        run: |
+          npm run preview:web > /tmp/paninda-web.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid"' EXIT
+          ready=false
+          for _ in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then ready=true; break; fi
+            sleep 1
+          done
+          if [ "$ready" != true ]; then cat /tmp/paninda-web.log; exit 1; fi
+          npm run test:web
+      - name: Preserve browser diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: browser-verification
+          path: .work/m1-browser/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7

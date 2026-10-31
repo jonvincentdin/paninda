@@ -2,7 +2,7 @@
 
 Paninda is a shared Android, iOS, and web application for neighborhood stores and customers in the Philippines, including sari-sari stores.
 
-**Current stage: M0 repository foundation.** The app opens a clearly labeled foundation preview with safe configuration feedback. Customer shopping, seller tools, authentication, and database access are not implemented yet. The repository is private.
+**Current stage: M1 application scaffold.** Home, Saved Stores, Your store, Settings and preview information are navigable on a responsive Midnight Market shell. Shopping, seller operations, authentication and database access are not implemented yet. The repository is private. See [M1 verification](docs/m1-verification.md).
 
 ## Intended product
 
@@ -17,7 +17,7 @@ These are planned capabilities, not claims of existing functionality. See the [m
 
 Expo SDK 58, React Native 0.88, React 19.3, Expo Router, React Native Web, strict TypeScript, npm, Jest with `jest-expo`, ESLint, Prettier, and GitHub Actions. Supabase's client package is installed for the future backend integration; M0 makes no database requests.
 
-Routes live in `app/`, reusable presentation in `src/components/`, and configuration in `src/lib/config/`. Features and platform adapters will be added when they have real behavior. Read [architecture](docs/architecture.md) and [ADR 0001](docs/decisions/0001-shared-expo-foundation.md).
+Routes live in `app/`, screen content in `src/screens/`, shared presentation in `src/components/`, theme foundations in `src/theme/`, and configuration in `src/lib/config/`. Features and platform adapters will be added when they have real behavior. Read [architecture](docs/architecture.md) and [ADR 0001](docs/decisions/0001-shared-expo-foundation.md).
 
 ## Start locally
 
@@ -55,6 +55,8 @@ git diff --check
 ```
 
 Use `npm.cmd run format` to format source and `npm.cmd test -- --runInBand` for tests without coverage. Web export writes `dist/`; it does not deploy anything. See [testing](docs/testing.md) for the limits of each check.
+
+After exporting, run `npm.cmd run preview:web` and, in another terminal, `npm.cmd run test:web`. The browser check uses an installed Chrome, Edge or Chromium and writes local screenshots and a report under `.work/m1-browser/`. Regenerate the initial icon and splash assets with `npm.cmd run assets:generate`.
 
 ## Builds and database
 
