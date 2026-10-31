@@ -34,6 +34,24 @@ export const spacing = {
   xxl: 48,
 } as const;
 export const radii = { control: 12, surface: 16 } as const;
+export const controls = {
+  inputMinHeight: 48,
+  borderWidth: 1,
+  focusWidth: 2,
+  disabledOpacity: 0.5,
+  pressedOpacity: 0.7,
+  hoverOpacity: 0.9,
+} as const;
+// Flat tonal surfaces are intentional; only overlays obscure the previous context.
+export const elevation = { surface: 0, overlay: 0 } as const;
+export const motion = { feedbackMs: 0, navigation: 'none' } as const;
+export const statusColors = {
+  neutral: { background: colors.neutral, foreground: colors.secondary },
+  info: { background: colors.lavender, foreground: colors.plum },
+  success: { background: colors.sage, foreground: colors.plum },
+  warning: { background: colors.gold, foreground: colors.plum },
+  danger: { background: colors.white, foreground: colors.danger },
+} as const;
 export const typography = {
   title: {
     fontSize: 28,

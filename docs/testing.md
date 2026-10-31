@@ -30,6 +30,8 @@ Run `npm.cmd run build:web`, then leave `npm.cmd run preview:web` running on loo
 
 These checks validate a Chromium browser, not native devices or assistive-technology behavior. Native safe areas, gestures, system text scaling, icons and splash screens still require device acceptance. Component tests cover safe configuration feedback, honest preview states and font loading/failure.
 
+M2 adds `npm.cmd run test:design` against the same local export server. It exercises the component preview at the same four widths, including input validation, quantity bounds, keyboard selectors, dialog focus containment/escape/restoration, cancel/reset and search/error recovery. Its screenshots and report are under `.work/m2-browser/`, included in CI's browser artifact. See [component contracts](components.md).
+
 ## Hosted checks
 
 `ci.yml` runs quality checks and a web export for PRs and pushes to `main`; coverage is preserved for diagnosis. `security.yml` runs source security lint, npm audit and Gitleaks history scanning for PRs, pushes and weekly. Gitleaks is pinned and checksum-verified; output is redacted. No job needs production credentials, modifies a database or deploys. Record actual GitHub check names and run URLs after the first successful run before configuring required checks.

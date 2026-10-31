@@ -2,7 +2,7 @@
 
 ## Source and current scope
 
-The user-supplied master specification is the visual source of truth. M1 establishes the app shell, initial tokens, Manrope/Inter loading and an original geometric P/storefront mark. [DESIGN.md](../DESIGN.md) records this implemented foundation. M2 remains responsible for the broader reusable component system and polished product states; it has not started.
+The user-supplied master specification is the visual source of truth. M1 establishes the app shell, initial tokens, Manrope/Inter loading and an original geometric P/storefront mark. M2 extends it with reusable controls, product presentation and accessible feedback/confirmation states. [DESIGN.md](../DESIGN.md) records the implemented system; [components](components.md) documents APIs and preview boundaries.
 
 ## Required palette
 

@@ -6,6 +6,9 @@ Use semantic versioning once releases begin. Unreleased changes do not imply dep
 
 ### Added
 
+- M2 accessible component library and fictional interactive preview for controls, product displays, feedback and confirmation.
+- Keyboard selector/dialog verification, component interaction tests, monochrome brand asset and API documentation.
+
 - M1 customer-first Home, Saved Stores, seller workspace preview, Settings, preview information and unknown-route recovery.
 - Responsive bottom/side navigation, bundled Manrope/Inter with fallbacks, initial Midnight Market tokens, icon and splash assets.
 - Project-local Impeccable and Design Taste skills, product/design context and browser regression checks.
