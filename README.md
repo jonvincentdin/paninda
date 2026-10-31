@@ -2,7 +2,7 @@
 
 Paninda is a shared Android, iOS, and web application for neighborhood stores and customers in the Philippines, including sari-sari stores.
 
-**Current stage: M1 application scaffold.** Home, Saved Stores, Your store, Settings and preview information are navigable on a responsive Midnight Market shell. Shopping, seller operations, authentication and database access are not implemented yet. The repository is private. See [M1 verification](docs/m1-verification.md).
+**Current stage: M2 design system.** Home, Saved Stores, Your store, Settings and preview information share a responsive Midnight Market shell. Settings also opens a fictional component preview with working controls and feedback states. Shopping, seller operations, authentication and database access are not implemented yet. The repository is private. See [M1 verification](docs/m1-verification.md), [M2 verification](docs/m2-verification.md) and the [component library](docs/components.md).
 
 ## Intended product
 

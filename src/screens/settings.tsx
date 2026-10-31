@@ -54,6 +54,11 @@ export function SettingsScreen({ config }: { config: PublicConfig }) {
         title="About this preview"
         description="What works now, and what is still in preparation."
       />
+      <Destination
+        href="/design-system"
+        title="Component preview"
+        description="Try sample controls, product displays and feedback states."
+      />
     </Page>
   );
 }

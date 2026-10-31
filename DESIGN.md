@@ -89,7 +89,7 @@ components:
 
 Warm, useful, approachable and professional. The supplied identity pairs Manrope headings and Inter body copy with the original P/storefront motif. Flat surfaces and compact rows keep destinations readable; color and visible interaction states provide emphasis.
 
-This records the implemented M1 foundations in `src/theme/tokens.ts`, `src/theme/fonts.tsx`, `src/components/ui.tsx`, `app/+html.tsx` and `app/(main)/_layout.tsx`. It is an initial system, not the broader M2 component library. Product commitments live in `PRODUCT.md`; the current surface direction lives in `docs/m1-design-brief.md`. Web review does not establish native-device behavior.
+This records the implemented M1 foundations and approved M2 component expansion in `src/theme/tokens.ts`, `src/theme/fonts.tsx`, `src/components/ui.tsx`, `app/+html.tsx` and `app/(main)/_layout.tsx`. M2 components live in `src/components/design-system/`; their API contracts are in `docs/components.md`. Product commitments live in `PRODUCT.md`; surface directions live in `docs/m1-design-brief.md` and `docs/m2-design-brief.md`. Web review does not establish native-device behavior.
 
 **Key Characteristics:**
 
@@ -109,17 +109,20 @@ Midnight Market combines warm neutrals, dark plum and a clear tangerine action a
 
 ### Secondary
 
-- **Lavender Mist** (`lavender`): preview notice surfaces and selected navigation backgrounds.
+- **Lavender Mist** (`lavender`): preview notice surfaces, informational badges and selected navigation backgrounds.
+- **Harvest Gold** (`gold`): warning badges.
+- **Sage** (`sage`): success badges.
 
 ### Neutral
 
 - **Market Ivory** (`ivory`): page, navigation and browser canvas.
-- **White** (`white`): panels and secondary actions.
+- **White** (`white`): panels, fields and secondary actions.
+- **Neutral** (`neutral`): neutral status badges.
 - **Ink** (`ink`): ordinary text.
 - **Secondary text** (`secondary`): readable supporting copy and inactive navigation.
 - **Muted** (`muted`): web scrollbar thumb; do not substitute it for the darker supporting-copy color on tinted surfaces.
 - **Border** (`border`): quiet row dividers, secondary-action strokes and navigation edges.
-- **Danger** (`danger`): invalid configuration text in Settings, accompanied by a written status.
+- **Danger** (`danger`): invalid fields, error messages, danger badges and destructive buttons. Meaning is always accompanied by text.
 
 **The Visible State Rule.** Use a written label or accessible state alongside color to communicate meaning.
 
@@ -152,9 +155,11 @@ Wrapping content rows use 24px gaps, with main and side columns at a 2:1 flex ra
 
 ## Elevation & Depth
 
-The implemented primitives use no shadows. White and lavender surfaces against ivory, thin borders, selected backgrounds and spacing establish grouping. Press feedback reduces opacity to 0.72. Navigation has no decorative transition animation; do not infer a motion system from these immediate state changes.
+The implemented primitives use no shadows. White and lavender surfaces against ivory, thin borders, selected backgrounds and spacing establish grouping. M1 route-link press feedback remains opacity 0.72. M2 controls use immediate feedback: hover opacity 0.9, press 0.7 and disabled/busy 0.5. The feedback duration token is 0ms. Navigation has no decorative transition animation; do not infer a motion system from these immediate state changes.
 
 **The Flat Surface Rule.** Preserve the scaffold's tonal grouping and borders when extending these primitives; do not add elevation to make an unchanged hierarchy appear stronger.
+
+Dialog backdrops obscure previous context with `rgba(33,27,43,0.48)`; surface and overlay elevation remain zero. Static loading skeletons introduce no shimmer or motion.
 
 ## Shapes
 
@@ -184,7 +189,35 @@ Home, Saved Stores, Your store and Settings are persistent destinations. Selecte
 
 The original P/storefront mark and Paninda heading form a horizontal group with an 8px gap. The image is decorative beside the text name. Keep supplied raster provenance with the assets rather than replacing the mark with a stock icon.
 
-Inputs, dialogs, commerce cards, loaders and full semantic state families are not implemented shared primitives in M1; their design remains later work.
+The original mark also has a monochrome SVG variant at `assets/branding/paninda-mark-mono.svg`; preserve its geometry.
+
+### Buttons and quantity controls
+
+M2 buttons use primary tangerine, secondary white with a 1px border, or danger red with white text. All have minimum 48px width and height, 12px vertical and 18px horizontal padding, and flexible text height. Hover, pressed and disabled/busy opacity are 0.9, 0.7 and 0.5 respectively. Busy state uses static Working text and prevents activation; focus uses the shared web outline. There is no animated transition.
+
+Quantity controls compose secondary decrement/increment buttons around a centered tabular-number value with a 32px minimum width. Their row wraps with 8px gaps. Bounds and invalid values disable the appropriate actions; these controls do not reserve inventory.
+
+### Fields and choices
+
+Fields retain a visible label, optional hint or announced error, and an 8px vertical gap. Their maximum width is the 600px prose measure. The white input has minimum 48px height, 12px control corners, 12px vertical and 16px horizontal padding, and a 2px secondary-color border at rest. Focus changes the border to plum; errors change it to danger and display explanatory text. Disabled opacity is 0.5. Input text uses bundled Inter at 16px/26px with the established platform fallback. SearchField inherits this treatment.
+
+Choice groups wrap with 8px gaps. Choices have minimum 48px height, 12px vertical and 16px horizontal padding, a 1px border and control corners. Selected choices pair lavender fill with a plum border. Radio semantics expose checked and disabled states. Web uses roving focus, arrow keys, Home and End, skipping disabled choices.
+
+### Status and recovery
+
+Badges use caption text, 8px corners and 6px vertical/10px horizontal padding. Neutral pairs neutral fill with secondary text; info pairs lavender with plum; success pairs sage with plum; warning pairs gold with plum; danger pairs white with danger text. Labels carry meaning independently of color.
+
+Loading, empty and error groups use 16px gaps and vertical padding. Loading announces busy state and shows static lavender bars, 16px high, capped at 360px, with 85% and 65% widths. Empty states can include a secondary action; error states pair an alert heading with a retry button. SyncNotice displays caller-supplied state only; it does not prove connectivity or successful synchronization.
+
+### Confirmation dialog
+
+Web uses an HTML dialog opened modally, with inert background, explicit Tab/Shift+Tab cycling, Escape cancellation and focus restoration. Width is `min(560px, calc(100vw - 32px))`, maximum height 85dvh, padding 24px and surface corners. The native implementation is a bottom sheet in a transparent modal, with 16px outer padding, maximum width 560px and maximum height 85%; its content scrolls. Both use ivory and the shared backdrop, with 16px content gaps and a wrapping action row with 8px gaps. Cancel precedes confirmation; destructive confirmation uses the danger button. Native focus, gestures and safe areas remain unverified on devices.
+
+### Product and store displays
+
+Product and receipt rows wrap with 16px gaps, 16px vertical padding and a 1px bottom divider. Prices use label typography and tabular numbers. PHP formatting accepts nonnegative safe-integer cents and states when a price is unavailable. Tiles use white, surface corners, 24px padding, 8px gaps and a width range of 220–400px. Optional images are contained in a full-width, 160px-high area; missing imagery is stated explicitly. Shop identity combines a 28px store icon with supplied copy.
+
+Inventory and reservation displays reuse badges with explicit labels. Stock defaults to not verified. These are display primitives, not checkout, reservation, receipt issuance or transaction authority. The component preview uses fictional local fixtures.
 
 ## Do's and Don'ts
 
@@ -201,4 +234,4 @@ Inputs, dialogs, commerce cards, loaders and full semantic state families are no
 - **Don't** hide content while custom fonts load.
 - **Don't** communicate status or selection through color alone.
 - **Don't** replace the supplied typography, palette or original P/storefront motif with a new visual identity.
-- **Don't** treat the M1 primitives as a completed M2 component library or a preview as a live account.
+- **Don't** treat component previews, supplied status labels or display validation as a live account, verified stock or transaction authority.

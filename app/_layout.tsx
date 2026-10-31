@@ -73,6 +73,7 @@ export default function RootLayout() {
         >
           <Stack.Screen name="(main)" />
           <Stack.Screen name="about" />
+          <Stack.Screen name="design-system" />
         </Stack>
       </SafeAreaView>
     </AppFonts>

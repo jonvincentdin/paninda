@@ -22,7 +22,7 @@ Customers may use phones for quick visits; sellers may work from phones or large
 
 ## Capabilities and Constraints
 
-M1 builds navigation, font loading, startup validation and initial app assets. Authentication, Supabase provisioning, data migrations, store catalogs and transactions remain later work. Preview destinations must explain that boundary. Use the term Saved Stores. Docker is optional; hosted Supabase is the agreed backend workflow.
+M1 provides navigation, font loading, startup validation and initial app assets. M2 adds shared presentation components and a fictional, local-only component preview. Authentication, Supabase provisioning, data migrations, real store catalogs and transactions remain later work. Preview destinations must explain that boundary. Use the term Saved Stores. Docker is optional; hosted Supabase is the agreed backend workflow.
 
 ## Brand Commitments
 
@@ -30,7 +30,7 @@ The supplied Midnight Market identity is authoritative: warm, useful, approachab
 
 ## Evidence on Hand
 
-The master and exact GitHub specifications, a runnable Expo foundation, configuration-boundary tests and verified M0 browser evidence. No customer records, real stores, product photos, metrics or testimonials are supplied.
+The master and exact GitHub specifications, the Expo scaffold, configuration/component tests and milestone browser evidence. M2's sample products are explicitly fictional component fixtures. No customer records, real stores, product photos, metrics or testimonials are supplied.
 
 ## Product Principles
 

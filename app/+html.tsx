@@ -22,6 +22,7 @@ export default function RootHtml({ children }: PropsWithChildren) {
         {headNodes}
         <style>{`
     body { background: #FFF7EC; }
+    dialog::backdrop { background: rgba(33,27,43,0.48); }
     ::selection { background: #FF8748; color: #211B2B; }
     :focus-visible { outline: 3px solid #211B2B !important; outline-offset: 3px; }
     a, button { -webkit-tap-highlight-color: transparent; }
