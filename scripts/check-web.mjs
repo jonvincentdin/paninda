@@ -56,7 +56,7 @@ try {
     await page.goto(base);
     await page.eval(() => document.fonts.ready.then(() => true));
     const home = await measure(page);
-    assert.deepEqual(home.h1, ['Your neighborhood, closer.']);
+    assert.deepEqual(home.h1, ['Everyday finds, close by.']);
     assert.equal(home.overflow, 0);
     assert.equal(home.selected, 'Home');
     assert.match(home.font, /Manrope/);
@@ -73,7 +73,7 @@ try {
       };
     });
     assert.ok(action.height >= 48);
-    assert.equal(action.background, 'rgb(255, 135, 72)');
+    assert.equal(action.background, 'rgb(255, 255, 255)');
     await page.screenshot({
       path: `${output}/home-${width}.png`,
       format: 'png',
@@ -165,7 +165,7 @@ try {
   });
   await fallback.goto(base);
   const fallbackState = await measure(fallback);
-  assert.deepEqual(fallbackState.h1, ['Your neighborhood, closer.']);
+  assert.deepEqual(fallbackState.h1, ['Everyday finds, close by.']);
   assert.equal(fallbackState.overflow, 0);
   await click(fallback, '[role="tab"][href="/saved-stores"]');
   assert.equal((await measure(fallback)).selected, 'Saved Stores');

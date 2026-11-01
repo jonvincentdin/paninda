@@ -1,17 +1,21 @@
 ﻿---
-name: Paninda Midnight Market
-description: Warm, useful, approachable and professional.
+name: Paninda Clean Bright Marketplace
+description: Clean bright neighborhood marketplace.
 colors:
-  plum: '#211B2B'
-  tangerine: '#FF8748'
-  ivory: '#FFF7EC'
-  lavender: '#E9E2EB'
+  strong: '#202723'
+  accent: '#246647'
+  action: '#202723'
+  canvas: '#FFFFFF'
+  subtle: '#F3F5F4'
+  neutral: '#F3F5F4'
+  successSurface: '#E8F2EC'
+  warningSurface: '#FFF0CC'
   white: '#FFFFFF'
-  ink: '#28232D'
-  muted: '#746C77'
-  border: '#E7E0D9'
+  ink: '#202723'
+  muted: '#68716C'
+  border: '#DCE2DE'
   danger: '#B42318'
-  secondary: '#625967'
+  secondary: '#59645D'
 typography:
   title:
     fontFamily: 'Manrope, system-ui, sans-serif'
@@ -39,8 +43,8 @@ typography:
     fontWeight: 400
     lineHeight: '20px'
 rounded:
-  control: '12px'
-  surface: '16px'
+  control: '8px'
+  surface: '12px'
 spacing:
   xs: '4px'
   sm: '8px'
@@ -50,8 +54,8 @@ spacing:
   xxl: '48px'
 components:
   action-primary:
-    backgroundColor: '{colors.tangerine}'
-    textColor: '{colors.ink}'
+    backgroundColor: '{colors.action}'
+    textColor: '{colors.white}'
     typography: '{typography.label}'
     rounded: '{rounded.control}'
     padding: '12px 18px'
@@ -62,18 +66,18 @@ components:
     rounded: '{rounded.control}'
     padding: '12px 18px'
   panel:
-    backgroundColor: '{colors.white}'
+    backgroundColor: '{colors.neutral}'
     textColor: '{colors.ink}'
     rounded: '{rounded.surface}'
     padding: '{spacing.lg}'
   notice:
-    backgroundColor: '{colors.lavender}'
+    backgroundColor: '{colors.subtle}'
     textColor: '{colors.ink}'
     rounded: '{rounded.surface}'
     padding: '{spacing.lg}'
   navigation-selected:
-    backgroundColor: '{colors.lavender}'
-    textColor: '{colors.plum}'
+    backgroundColor: '{colors.subtle}'
+    textColor: '{colors.strong}'
     typography: '{typography.caption}'
     rounded: '{rounded.control}'
   destination:
@@ -85,44 +89,40 @@ components:
 
 ## Overview
 
-**Creative North Star: "Midnight Market"**
+**Creative North Star: "Clean Bright Marketplace"**
 
-Warm, useful, approachable and professional. The supplied identity pairs Manrope headings and Inter body copy with the original P/storefront motif. Flat surfaces and compact rows keep destinations readable; color and visible interaction states provide emphasis.
+White canvas, charcoal ink and restrained deep green keep the neighborhood marketplace clear and approachable. Manrope headings and Inter reading text retain its useful character; recognizable P/storefront geometry survives in the new palette. Product imagery and quiet neutral surfaces carry the visual interest.
 
-This records the implemented M1 foundations and approved M2 component expansion in `src/theme/tokens.ts`, `src/theme/fonts.tsx`, `src/components/ui.tsx`, `app/+html.tsx` and `app/(main)/_layout.tsx`. M2 components live in `src/components/design-system/`; their API contracts are in `docs/components.md`. Product commitments live in `PRODUCT.md`; surface directions live in `docs/m1-design-brief.md` and `docs/m2-design-brief.md`. Web review does not establish native-device behavior.
+This records the user-approved replacement of Midnight Market on 2026-10-31, extracted from the shared theme, components, Home and navigation. Product constraints live in PRODUCT.md; the surface contract lives in docs/marketplace-redesign-brief.md. Browser evidence does not establish native-device acceptance.
 
 **Key Characteristics:**
 
-- Warm canvas with restrained accent surfaces.
+- White canvas, charcoal controls and restrained green identity accents.
 - Manrope headings, Inter reading and control text.
-- Flat panels, compact destination rows and an original P/storefront mark.
-- Adaptive navigation, visible focus and text scaling.
+- Flat neutral surfaces, image-led browsing and compact navigation.
+- Visible focus, immediate feedback and text scaling.
 
 ## Colors
 
-Midnight Market combines warm neutrals, dark plum and a clear tangerine action accent. The frontmatter records the colors used by the current scaffold; additional reserved brand swatches remain in the source theme.
+The frontmatter records the implemented primitives: a predominantly neutral system with a deep-green identity accent and semantic feedback surfaces.
 
 ### Primary
 
-- **Tangerine** (`tangerine`): primary navigation actions and web text selection.
-- **Midnight Plum** (`plum`): active navigation, outline icons and web focus outlines.
+- **Charcoal** (strong, action, ink): text, primary actions, selected navigation and focus outlines.
+- **Neighborhood Green** (accent): brand mark, selected category labels and input caret.
 
 ### Secondary
 
-- **Lavender Mist** (`lavender`): preview notice surfaces, informational badges and selected navigation backgrounds.
-- **Harvest Gold** (`gold`): warning badges.
-- **Sage** (`sage`): success badges.
+- **Success surface** and **Warning surface**: semantic badge fills with charcoal text.
+- **Danger**: errors and destructive actions, always accompanied by text.
 
 ### Neutral
 
-- **Market Ivory** (`ivory`): page, navigation and browser canvas.
-- **White** (`white`): panels, fields and secondary actions.
-- **Neutral** (`neutral`): neutral status badges.
-- **Ink** (`ink`): ordinary text.
-- **Secondary text** (`secondary`): readable supporting copy and inactive navigation.
-- **Muted** (`muted`): web scrollbar thumb; do not substitute it for the darker supporting-copy color on tinted surfaces.
-- **Border** (`border`): quiet row dividers, secondary-action strokes and navigation edges.
-- **Danger** (`danger`): invalid fields, error messages, danger badges and destructive buttons. Meaning is always accompanied by text.
+- **White** (canvas, white): page canvas, fields and secondary controls.
+- **Soft Neutral** (subtle, neutral): image wells, panels, selected navigation and informational states.
+- **Secondary text**: readable supporting copy and inactive destinations.
+- **Muted**: scrollbar thumb; supporting copy uses the darker secondary token.
+- **Border**: dividers and quiet control strokes.
 
 **The Visible State Rule.** Use a written label or accessible state alongside color to communicate meaning.
 
@@ -147,19 +147,19 @@ The exact default sizes, line heights and weights are normative in the frontmatt
 
 ## Layout
 
-The page canvas is centered, width 100%, capped at 1100px including 24px padding on each side. The rail occupies separate viewport space. Page sections have a 28px gap and 40px bottom padding; panels have 24px padding and 16px internal gaps. The exported spacing scale is recorded above; these existing composition values are not a new spacing scale.
+The page canvas is centered, width 100%, capped at 1200px including equal 24px gutters. Shared pages use a 28px section gap and 40px bottom padding; compact Home uses a 20px gap and 16px top padding. Panels retain 24px padding and 16px internal gaps. The frontmatter spacing scale records shared values; page-specific composition values are not additional scale tokens.
 
-At widths of 900px and above, navigation uses a 224px left rail with 12px padding. Below 900px it moves to the bottom. Compact navigation height is `max(96px, 84px * fontScale)`, with 4px top and 8px bottom padding. Tab items have 4px margins and a minimum 48px touch height. Preserve adaptive height when text grows.
+At 900px and above, a 64px horizontal navigation bar occupies the top with matching scene padding. Below 900px, tabs move to the bottom with height max(96px, 84px * fontScale), 4px top and 8px bottom padding. Tab items retain 4px margins and at least 48px touch height. There is no desktop sidebar. Navigation safe areas still require device verification.
 
-Wrapping content rows use 24px gaps, with main and side columns at a 2:1 flex ratio and a 240px minimum width each. Body measure is independent of the canvas width. Navigation uses safe-area handling from its platform navigation container; device verification remains separate.
+The sample catalog is four columns at 1000px and above, and two below. Each item has 8px outer padding, producing 16px gutters; square image wells contain images without cropping. Category controls wrap. Shared body text remains capped at 600px. General content rows wrap with 24px gaps and 240px minimum columns.
 
 ## Elevation & Depth
 
-The implemented primitives use no shadows. White and lavender surfaces against ivory, thin borders, selected backgrounds and spacing establish grouping. M1 route-link press feedback remains opacity 0.72. M2 controls use immediate feedback: hover opacity 0.9, press 0.7 and disabled/busy 0.5. The feedback duration token is 0ms. Navigation has no decorative transition animation; do not infer a motion system from these immediate state changes.
+The implemented primitives use no shadows. White and soft neutral surfaces, thin borders, selected backgrounds and spacing establish grouping. M1 route-link press feedback remains opacity 0.72. M2 controls use immediate feedback: hover opacity 0.9, press 0.7 and disabled/busy 0.5. The feedback duration token is 0ms. Navigation has no decorative transition animation; do not infer a motion system from these immediate state changes.
 
 **The Flat Surface Rule.** Preserve the scaffold's tonal grouping and borders when extending these primitives; do not add elevation to make an unchanged hierarchy appear stronger.
 
-Dialog backdrops obscure previous context with `rgba(33,27,43,0.48)`; surface and overlay elevation remain zero. Static loading skeletons introduce no shimmer or motion.
+Dialog backdrops obscure previous context with `rgba(32,39,35,0.48)`; surface and overlay elevation remain zero. Static loading skeletons introduce no shimmer or motion.
 
 ## Shapes
 
@@ -169,13 +169,13 @@ Controls and selected navigation use softly rounded control corners. Panels use 
 
 ### Action links
 
-Confident, compact route actions. Primary uses tangerine; secondary uses white with a 1px border. Both use label text, an arrow, 16px between contents, a minimum 48px height and the control radius. They grow to fit content instead of enforcing a fixed height. These are links, not form-submit buttons.
+Confident, compact route actions. Primary uses charcoal with white text; secondary uses white with a 1px border. Both use label text, an arrow, 16px between contents, a minimum 48px height and the control radius. They grow to fit content instead of enforcing a fixed height. These are links, not form-submit buttons.
 
-Pressed opacity is 0.72. Web keyboard focus is a 3px plum outline offset by 3px. The current global hover rule only sets text-decoration thickness to 2px; there is no separate hover fill or transform to reproduce.
+Pressed opacity is 0.72. Web keyboard focus is a 3px charcoal outline offset by 3px. The current global hover rule only sets text-decoration thickness to 2px; there is no separate hover fill or transform to reproduce.
 
 ### Panels and preview notices
 
-Calm grouping containers. White panels and lavender notices share the surface radius, 24px padding and 16px gaps. They are static containers without hover states or shadows. Notice copy explains unavailable capabilities rather than implying live data.
+Calm grouping containers. Soft neutral panels and notices share the surface radius, 24px padding and 16px gaps. They are static containers without hover states or shadows. Notice copy explains unavailable capabilities rather than implying live data.
 
 ### Destination rows
 
@@ -183,7 +183,13 @@ A heading and supporting description form a flexible copy column with a 6px gap.
 
 ### Navigation
 
-Home, Saved Stores, Your store and Settings are persistent destinations. Selected tabs use lavender with plum labels and icons; inactive tabs use secondary text. Labels use caption typography. The wide rail and compact bottom bar share the same destinations and minimum touch height. Expo Router supplies route selection and semantics; preserve the current destination state when navigating directly or through browser history.
+Home, Saved Stores, Your store and Settings remain persistent destinations. Selected tabs use soft neutral with charcoal labels and icons; inactive tabs use secondary text. Labels use caption typography. Desktop labels sit beside their icons; compact labels sit below. Expo Router supplies route selection and semantics; preserve selection on direct navigation and browser history.
+
+### Catalog search and samples
+
+Home's labeled search uses a 56px-minimum-height neutral field spanning the available content width. Category buttons have 48px minimum height and 16px horizontal padding; selection adds a neutral fill, green label and accessible pressed state. The polite result count updates when local filters change.
+
+Sample cards use surface corners, square neutral image wells and contained images. Hover adds a neutral background; press uses shared opacity and keyboard focus uses the global outline. Opening a sample reveals an inline neutral detail panel, focuses it and scrolls it into view without animation. Closing restores focus to the originating product. Filtering clears the detail. Search and category matches operate only on fictional local fixtures; no prices, inventory, accounts or shopping are connected.
 
 ### Brand
 
@@ -193,25 +199,25 @@ The original mark also has a monochrome SVG variant at `assets/branding/paninda-
 
 ### Buttons and quantity controls
 
-M2 buttons use primary tangerine, secondary white with a 1px border, or danger red with white text. All have minimum 48px width and height, 12px vertical and 18px horizontal padding, and flexible text height. Hover, pressed and disabled/busy opacity are 0.9, 0.7 and 0.5 respectively. Busy state uses static Working text and prevents activation; focus uses the shared web outline. There is no animated transition.
+M2 buttons use primary charcoal with white text, secondary white with a 1px border, or danger red with white text. All have minimum 48px width and height, 12px vertical and 18px horizontal padding, and flexible text height. Hover, pressed and disabled/busy opacity are 0.9, 0.7 and 0.5 respectively. Busy state uses static Working text and prevents activation; focus uses the shared web outline. There is no animated transition.
 
 Quantity controls compose secondary decrement/increment buttons around a centered tabular-number value with a 32px minimum width. Their row wraps with 8px gaps. Bounds and invalid values disable the appropriate actions; these controls do not reserve inventory.
 
 ### Fields and choices
 
-Fields retain a visible label, optional hint or announced error, and an 8px vertical gap. Their maximum width is the 600px prose measure. The white input has minimum 48px height, 12px control corners, 12px vertical and 16px horizontal padding, and a 2px secondary-color border at rest. Focus changes the border to plum; errors change it to danger and display explanatory text. Disabled opacity is 0.5. Input text uses bundled Inter at 16px/26px with the established platform fallback. SearchField inherits this treatment.
+Fields retain a visible label, optional hint or announced error, and an 8px vertical gap. Their maximum width is the 600px prose measure. The white input has minimum 48px height, 8px control corners, 12px vertical and 16px horizontal padding, and a 2px secondary-color border at rest. Focus changes the border to charcoal; errors change it to danger and display explanatory text. Disabled opacity is 0.5. Input text uses bundled Inter at 16px/26px with the established platform fallback. SearchField inherits this treatment.
 
-Choice groups wrap with 8px gaps. Choices have minimum 48px height, 12px vertical and 16px horizontal padding, a 1px border and control corners. Selected choices pair lavender fill with a plum border. Radio semantics expose checked and disabled states. Web uses roving focus, arrow keys, Home and End, skipping disabled choices.
+Choice groups wrap with 8px gaps. Choices have minimum 48px height, 12px vertical and 16px horizontal padding, a 1px border and control corners. Selected choices pair soft neutral fill with a charcoal border. Radio semantics expose checked and disabled states. Web uses roving focus, arrow keys, Home and End, skipping disabled choices.
 
 ### Status and recovery
 
-Badges use caption text, 8px corners and 6px vertical/10px horizontal padding. Neutral pairs neutral fill with secondary text; info pairs lavender with plum; success pairs sage with plum; warning pairs gold with plum; danger pairs white with danger text. Labels carry meaning independently of color.
+Badges use caption text, 8px corners and 6px vertical/10px horizontal padding. Neutral pairs neutral fill with secondary text; info pairs soft neutral with charcoal; success and warning pair semantic surfaces with charcoal; danger pairs white with danger text. Labels carry meaning independently of color.
 
-Loading, empty and error groups use 16px gaps and vertical padding. Loading announces busy state and shows static lavender bars, 16px high, capped at 360px, with 85% and 65% widths. Empty states can include a secondary action; error states pair an alert heading with a retry button. SyncNotice displays caller-supplied state only; it does not prove connectivity or successful synchronization.
+Loading, empty and error groups use 16px gaps and vertical padding. Loading announces busy state and shows static soft neutral bars, 16px high, capped at 360px, with 85% and 65% widths. Empty states can include a secondary action; error states pair an alert heading with a retry button. SyncNotice displays caller-supplied state only; it does not prove connectivity or successful synchronization.
 
 ### Confirmation dialog
 
-Web uses an HTML dialog opened modally, with inert background, explicit Tab/Shift+Tab cycling, Escape cancellation and focus restoration. Width is `min(560px, calc(100vw - 32px))`, maximum height 85dvh, padding 24px and surface corners. The native implementation is a bottom sheet in a transparent modal, with 16px outer padding, maximum width 560px and maximum height 85%; its content scrolls. Both use ivory and the shared backdrop, with 16px content gaps and a wrapping action row with 8px gaps. Cancel precedes confirmation; destructive confirmation uses the danger button. Native focus, gestures and safe areas remain unverified on devices.
+Web uses an HTML dialog opened modally, with inert background, explicit Tab/Shift+Tab cycling, Escape cancellation and focus restoration. Width is `min(560px, calc(100vw - 32px))`, maximum height 85dvh, padding 24px and surface corners. The native implementation is a bottom sheet in a transparent modal, with 16px outer padding, maximum width 560px and maximum height 85%; its content scrolls. Both use white and the shared backdrop, with 16px content gaps and a wrapping action row with 8px gaps. Cancel precedes confirmation; destructive confirmation uses the danger button. Native focus, gestures and safe areas remain unverified on devices.
 
 ### Product and store displays
 
@@ -223,7 +229,7 @@ Inventory and reservation displays reuse badges with explicit labels. Stock defa
 
 ### Do:
 
-- **Do** preserve Midnight Market's warm, useful, approachable and professional character.
+- **Do** preserve the clean, bright marketplace and restrained green accent.
 - **Do** use the shared text roles, readable supporting-copy color and 600px body measure.
 - **Do** preserve visible keyboard focus, readable labels, text scaling and minimum 48px touch heights.
 - **Do** use Saved Stores consistently and describe unavailable features honestly.

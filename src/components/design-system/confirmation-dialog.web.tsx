@@ -55,7 +55,7 @@ export function ConfirmationDialog({
         padding: spacing.lg,
         border: 0,
         borderRadius: radii.surface,
-        background: colors.ivory,
+        background: colors.canvas,
         color: colors.ink,
       }}
     >

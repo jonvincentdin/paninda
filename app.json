@@ -23,7 +23,7 @@
           "image": "./assets/branding/splash-mark.png",
           "imageWidth": 180,
           "resizeMode": "contain",
-          "backgroundColor": "#FFF7EC"
+          "backgroundColor": "#FFFFFF"
         }
       ]
     ],
@@ -34,7 +34,7 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/branding/adaptive-foreground.png",
-        "backgroundColor": "#FFF7EC"
+        "backgroundColor": "#FFFFFF"
       }
     }
   }

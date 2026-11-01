@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppFonts } from '@/theme/fonts';
 import { publicConfig } from '@/lib/config/environment';
-import { colors } from '@/theme/tokens';
+import { colors, layout } from '@/theme/tokens';
 import {
   ActionLink,
   AppText,
@@ -50,7 +50,7 @@ export default function RootLayout() {
             </Pressable>
           </Link>
           <AppText variant="caption" style={shared.secondary}>
-            App preview
+            Neighborhood marketplace
           </AppText>
         </View>
         {publicConfig.status === 'invalid' && (
@@ -67,7 +67,7 @@ export default function RootLayout() {
         <Stack
           screenOptions={{
             headerShown: false,
-            contentStyle: { backgroundColor: colors.ivory },
+            contentStyle: { backgroundColor: colors.canvas },
             animation: 'none',
           }}
         >
@@ -81,9 +81,12 @@ export default function RootLayout() {
 }
 
 const styles = StyleSheet.create({
-  configNotice: { padding: 16, gap: 12, backgroundColor: colors.lavender },
-  root: { flex: 1, backgroundColor: colors.ivory },
+  configNotice: { padding: 16, gap: 12, backgroundColor: colors.subtle },
+  root: { flex: 1, backgroundColor: colors.canvas },
   header: {
+    width: '100%',
+    maxWidth: layout.maxWidth,
+    alignSelf: 'center',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',

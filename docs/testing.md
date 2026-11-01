@@ -34,6 +34,8 @@ M2 adds `npm.cmd run test:design` against the same local export server. It exerc
 
 ## Hosted checks
 
+The pre-M3 redesign adds `npm.cmd run test:marketplace`. It checks sample search/category intersection, empty-state recovery, detail reveal without test-injected scrolling, focus transfer/return and bounded, decoded product images at 1440, 768, 390 and 320px. Evidence is saved in `.work/marketplace-browser/` and retained by CI. The toolchain test follows Expo CLI 58.1.18's JSON Schema plugin/output validation and injected Zod MCP schema API, preserving negative-input assertions.
+
 `ci.yml` runs quality checks and a web export for PRs and pushes to `main`; coverage is preserved for diagnosis. `security.yml` runs source security lint, npm audit and Gitleaks history scanning for PRs, pushes and weekly. Gitleaks is pinned and checksum-verified; output is redacted. No job needs production credentials, modifies a database or deploys. Record actual GitHub check names and run URLs after the first successful run before configuring required checks.
 
 ## Platform and database acceptance

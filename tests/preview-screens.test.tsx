@@ -8,13 +8,13 @@ describe('M1 preview boundaries', () => {
   it('offers working destinations and does not claim live shopping', async () => {
     await render(<HomeScreen />);
     expect(
-      screen.getByRole('header', { name: 'Your neighborhood, closer.' }),
+      screen.getByRole('header', { name: 'Everyday finds, close by.' }),
     ).toBeTruthy();
     expect(
       screen.getByRole('link', { name: /What’s in this preview/ }),
     ).toBeTruthy();
     expect(
-      screen.getByText(/shopping and sign-in aren’t available/),
+      screen.getByText(/Shopping and sign-in aren’t available/),
     ).toBeTruthy();
   });
   it('distinguishes unavailable saving from an empty signed-in collection', async () => {

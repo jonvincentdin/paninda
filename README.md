@@ -2,7 +2,7 @@
 
 Paninda is a shared Android, iOS, and web application for neighborhood stores and customers in the Philippines, including sari-sari stores.
 
-**Current stage: M2 design system.** Home, Saved Stores, Your store, Settings and preview information share a responsive Midnight Market shell. Settings also opens a fictional component preview with working controls and feedback states. Shopping, seller operations, authentication and database access are not implemented yet. The repository is private. See [M1 verification](docs/m1-verification.md), [M2 verification](docs/m2-verification.md) and the [component library](docs/components.md).
+**Current stage: M2, with a user-requested marketplace redesign before M3.** Home now offers search and category filtering over four clearly labeled sample products. White surfaces, restrained green, product photography and horizontal desktop navigation replace the original Midnight Market shell. Saved Stores, Your store, Settings and the component preview share the updated system. Live shopping, seller operations, authentication and database access are not implemented yet. The repository is private. See [redesign verification](docs/marketplace-redesign-verification.md), [M1 verification](docs/m1-verification.md), [M2 verification](docs/m2-verification.md) and the [component library](docs/components.md).
 
 ## Intended product
 
@@ -57,6 +57,8 @@ git diff --check
 Use `npm.cmd run format` to format source and `npm.cmd test -- --runInBand` for tests without coverage. Web export writes `dist/`; it does not deploy anything. See [testing](docs/testing.md) for the limits of each check.
 
 After exporting, run `npm.cmd run preview:web` and, in another terminal, `npm.cmd run test:web`. The browser check uses an installed Chrome, Edge or Chromium and writes local screenshots and a report under `.work/m1-browser/`. Regenerate the initial icon and splash assets with `npm.cmd run assets:generate`.
+
+Run `npm.cmd run test:design` for shared component behavior and `npm.cmd run test:marketplace` for sample search, combined filters, empty recovery, product-detail reveal/focus and image containment. The latter stores evidence in `.work/marketplace-browser/`.
 
 ## Builds and database
 

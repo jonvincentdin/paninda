@@ -127,7 +127,7 @@ const styles = StyleSheet.create({
     height: 16,
     width: '85%',
     maxWidth: 360,
-    backgroundColor: colors.lavender,
+    backgroundColor: colors.subtle,
     borderRadius: radii.control,
   },
 });

@@ -7,6 +7,8 @@ import {
   View,
   type TextInputProps,
   type PressableProps,
+  type StyleProp,
+  type ViewStyle,
 } from 'react-native';
 import { AppText } from '@/components/ui';
 import { colors, controls, layout, radii, spacing } from '@/theme/tokens';
@@ -51,7 +53,7 @@ export function Button({
     >
       <AppText
         variant="label"
-        style={variant === 'danger' ? styles.whiteText : undefined}
+        style={variant !== 'secondary' ? styles.whiteText : undefined}
       >
         {busy ? 'Working…' : children}
       </AppText>
@@ -64,18 +66,20 @@ export function Field({
   hint,
   error,
   disabled = false,
+  containerStyle,
   ...props
 }: TextInputProps & {
   label: string;
   hint?: string;
   error?: string;
   disabled?: boolean;
+  containerStyle?: StyleProp<ViewStyle>;
 }) {
   const id = useId();
   const fontsReady = useFontsReady();
   const [focused, setFocused] = useState(false);
   return (
-    <View style={styles.field}>
+    <View style={[styles.field, containerStyle]}>
       <AppText nativeID={`${id}-label`} variant="label">
         {label}
       </AppText>
@@ -89,7 +93,7 @@ export function Field({
         aria-invalid={Boolean(error)}
         editable={!disabled && props.editable !== false}
         placeholderTextColor={colors.secondary}
-        selectionColor={colors.plum}
+        selectionColor={colors.strong}
         onFocus={(event) => {
           setFocused(true);
           props.onFocus?.(event);
@@ -288,7 +292,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     paddingVertical: 12,
     borderRadius: radii.control,
-    backgroundColor: colors.tangerine,
+    backgroundColor: colors.action,
     alignItems: 'center',
     justifyContent: 'center',
     alignSelf: 'flex-start',
@@ -314,7 +318,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 26,
   },
-  focused: { borderColor: colors.plum },
+  focused: { borderColor: colors.strong },
   invalid: { borderColor: colors.danger },
   choices: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   choice: {
@@ -327,7 +331,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: colors.white,
   },
-  selected: { backgroundColor: colors.lavender, borderColor: colors.plum },
+  selected: { backgroundColor: colors.subtle, borderColor: colors.strong },
   quantity: {
     flexDirection: 'row',
     gap: spacing.sm,
