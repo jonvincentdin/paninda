@@ -54,12 +54,12 @@ const sections = [
 ] as const;
 type Section = (typeof sections)[number]['value'];
 const palette = [
-  { name: 'Midnight Plum', color: colors.plum, ink: colors.white },
-  { name: 'Tangerine', color: colors.tangerine, ink: colors.ink },
-  { name: 'Market Ivory', color: colors.ivory, ink: colors.ink },
-  { name: 'Harvest Gold', color: colors.gold, ink: colors.ink },
-  { name: 'Sage', color: colors.sage, ink: colors.ink },
-  { name: 'Lavender Mist', color: colors.lavender, ink: colors.ink },
+  { name: 'Charcoal', color: colors.strong, ink: colors.white },
+  { name: 'Action ink', color: colors.action, ink: colors.white },
+  { name: 'White canvas', color: colors.canvas, ink: colors.ink },
+  { name: 'Warning', color: colors.warningSurface, ink: colors.ink },
+  { name: 'Success', color: colors.successSurface, ink: colors.ink },
+  { name: 'Soft neutral', color: colors.subtle, ink: colors.ink },
 ];
 
 export function DesignSystemPreview() {
@@ -310,7 +310,7 @@ export function DesignSystemPreview() {
         <View style={styles.section}>
           <Brand />
           <AppText variant="heading" accessibilityRole="header" aria-level={2}>
-            Midnight Market
+            Bright marketplace
           </AppText>
           <AppText>
             Manrope gives headings their shape. Inter keeps everyday controls

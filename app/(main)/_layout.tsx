@@ -21,21 +21,30 @@ export default function MainLayout() {
       screenOptions={{
         headerShown: false,
         animation: 'none',
-        tabBarPosition: wide ? 'left' : 'bottom',
-        tabBarActiveTintColor: colors.plum,
+        tabBarPosition: 'bottom',
+        tabBarLabelPosition: wide ? 'beside-icon' : 'below-icon',
+        tabBarActiveTintColor: colors.strong,
         tabBarInactiveTintColor: colors.secondary,
-        tabBarActiveBackgroundColor: colors.lavender,
+        tabBarActiveBackgroundColor: colors.subtle,
         tabBarStyle: wide
           ? {
-              width: layout.railWidth,
-              minWidth: layout.railWidth,
-              maxWidth: layout.railWidth,
-              backgroundColor: colors.ivory,
-              borderRightColor: colors.border,
-              padding: 12,
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              height: 64,
+              backgroundColor: colors.canvas,
+              borderTopWidth: 0,
+              borderBottomWidth: 1,
+              borderBottomColor: colors.border,
+              paddingHorizontal: Math.max(
+                16,
+                (width - layout.maxWidth) / 2 + 24,
+              ),
+              paddingVertical: 4,
             }
           : {
-              backgroundColor: colors.ivory,
+              backgroundColor: colors.canvas,
               borderTopColor: colors.border,
               height: Math.max(96, 84 * fontScale),
               paddingTop: 4,
@@ -43,7 +52,7 @@ export default function MainLayout() {
             },
         tabBarItemStyle: {
           minHeight: layout.touch,
-          borderRadius: 12,
+          borderRadius: 8,
           margin: 4,
         },
         tabBarButton: ({ style, ...props }) => (
@@ -52,7 +61,10 @@ export default function MainLayout() {
             style={[style, { minHeight: layout.touch }]}
           />
         ),
-        sceneStyle: { backgroundColor: colors.ivory },
+        sceneStyle: {
+          backgroundColor: colors.canvas,
+          paddingTop: wide ? 64 : 0,
+        },
       }}
     >
       {destinations.map(({ name, title, icon }) => (
@@ -69,7 +81,7 @@ export default function MainLayout() {
             tabBarIcon: ({ color }) => (
               <Icon
                 name={icon}
-                color={typeof color === 'string' ? color : colors.plum}
+                color={typeof color === 'string' ? color : colors.strong}
               />
             ),
           }}

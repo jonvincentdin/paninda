@@ -23,11 +23,11 @@ Work incrementally. M0 establishes governance and the smallest runnable Expo bas
 - Docker is optional. The agreed normal backend workflow uses hosted Supabase; no backend has been provisioned by M0.
 - All shop-scoped permissions must ultimately be enforced by RLS and trusted server operations. Client visibility is not authorization.
 - Do not implement product transactions or migrations before their milestone and documented data-integrity rules.
-- Follow the Midnight Market brand in the brief. Use “Saved Stores.” Preserve readable mobile layouts, keyboard access, screen-reader roles and text scaling.
+- Follow the user-approved clean, bright marketplace direction in `docs/marketplace-redesign-brief.md` and the implemented `DESIGN.md`. This replaces the original Midnight Market theme at the user's request on 2026-10-31. Use “Saved Stores.” Preserve readable mobile layouts, keyboard access, screen-reader roles and text scaling.
 
 ## Project design skills
 
-Project-local copies of [Impeccable](.agents/skills/impeccable/SKILL.md) and [Design Taste](.agents/skills/design-taste-frontend/SKILL.md) are installed. The user requires both skills for frontend work from M1 onward. Read and apply their relevant workflows, while preserving the Midnight Market brief and milestone scope. See [skill installation notes](docs/project-skills.md) for provenance, commands and update guidance.
+Project-local copies of [Impeccable](.agents/skills/impeccable/SKILL.md) and [Design Taste](.agents/skills/design-taste-frontend/SKILL.md) are installed. The user requires both skills for frontend work from M1 onward. Read and apply their relevant workflows, while preserving the latest user-approved direction and milestone scope. See [skill installation notes](docs/project-skills.md) for provenance, commands and update guidance.
 
 ## Verification
 

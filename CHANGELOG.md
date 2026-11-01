@@ -4,6 +4,12 @@ Use semantic versioning once releases begin. Unreleased changes do not imply dep
 
 ## Unreleased
 
+### Changed
+
+- User-selected clean, bright marketplace theme replaces Midnight Market: white canvas, charcoal controls, restrained green, horizontal desktop navigation and responsive product grid.
+- Home supports search, categories and accessible details over four unpriced fictional products with generated sample imagery; no live commerce or account data is implied.
+- Expo-compatible patch updates: Expo 58.0.22, dev client 58.0.18, Router 58.0.29 and screens 4.30.1. Toolchain validation tests follow the CLI's moved JSON Schema/MCP APIs without removing negative cases.
+
 ### Added
 
 - M2 accessible component library and fictional interactive preview for controls, product displays, feedback and confirmation.

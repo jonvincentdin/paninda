@@ -48,7 +48,7 @@ export function ConfirmationDialog({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(33,27,43,0.48)',
+    backgroundColor: 'rgba(32,39,35,0.48)',
     justifyContent: 'flex-end',
     padding: spacing.md,
   },
@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
     maxWidth: 560,
     alignSelf: 'center',
     borderRadius: radii.surface,
-    backgroundColor: colors.ivory,
+    backgroundColor: colors.canvas,
   },
   content: { padding: spacing.lg, gap: spacing.md },
   actions: {

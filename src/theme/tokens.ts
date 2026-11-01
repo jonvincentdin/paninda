@@ -1,24 +1,24 @@
 export const colors = {
-  plum: '#211B2B',
-  tangerine: '#FF8748',
-  ivory: '#FFF7EC',
-  gold: '#F2C078',
-  sage: '#B9C9A8',
-  lavender: '#E9E2EB',
+  strong: '#202723',
+  action: '#202723',
+  canvas: '#FFFFFF',
+  warningSurface: '#FFF0CC',
+  successSurface: '#E8F2EC',
+  subtle: '#F3F5F4',
+  accent: '#246647',
   white: '#FFFFFF',
-  neutral: '#F5F5F0',
-  ink: '#28232D',
-  muted: '#746C77',
-  border: '#E7E0D9',
+  neutral: '#F3F5F4',
+  ink: '#202723',
+  muted: '#68716C',
+  border: '#DCE2DE',
   danger: '#B42318',
   success: '#386641',
   warning: '#925B12',
-  // Darker than the supplied muted swatch for body copy on warm/tinted surfaces.
-  secondary: '#625967',
+  secondary: '#59645D',
 } as const;
 
 export const layout = {
-  maxWidth: 1100,
+  maxWidth: 1200,
   proseWidth: 600,
   railWidth: 224,
   wide: 900,
@@ -33,7 +33,7 @@ export const spacing = {
   xl: 32,
   xxl: 48,
 } as const;
-export const radii = { control: 12, surface: 16 } as const;
+export const radii = { control: 8, surface: 12 } as const;
 export const controls = {
   inputMinHeight: 48,
   borderWidth: 1,
@@ -47,9 +47,9 @@ export const elevation = { surface: 0, overlay: 0 } as const;
 export const motion = { feedbackMs: 0, navigation: 'none' } as const;
 export const statusColors = {
   neutral: { background: colors.neutral, foreground: colors.secondary },
-  info: { background: colors.lavender, foreground: colors.plum },
-  success: { background: colors.sage, foreground: colors.plum },
-  warning: { background: colors.gold, foreground: colors.plum },
+  info: { background: colors.subtle, foreground: colors.strong },
+  success: { background: colors.successSurface, foreground: colors.strong },
+  warning: { background: colors.warningSurface, foreground: colors.strong },
   danger: { background: colors.white, foreground: colors.danger },
 } as const;
 export const typography = {

@@ -1,5 +1,10 @@
 import { Link, type Href } from 'expo-router';
-import { forwardRef, type ComponentRef, type PropsWithChildren } from 'react';
+import {
+  forwardRef,
+  type ComponentRef,
+  type PropsWithChildren,
+  type Ref,
+} from 'react';
 import {
   Image,
   Platform,
@@ -62,12 +67,14 @@ const iconPaths = {
   settings: 'M4 7h16M4 17h16M9 4v6M15 14v6',
   arrow: 'M5 12h14m-6-6 6 6-6 6',
   back: 'M19 12H5m6-6-6 6 6 6',
+  search: 'M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15ZM16 16l5 5',
+  close: 'm6 6 12 12M18 6 6 18',
 } as const;
 export type IconName = keyof typeof iconPaths;
 const paths = new Map<string, string>(Object.entries(iconPaths));
 export function Icon({
   name,
-  color = colors.plum,
+  color = colors.strong,
   size = 22,
 }: {
   name: IconName;
@@ -108,14 +115,22 @@ export function Page({
   title,
   description,
   children,
-}: PropsWithChildren<{ title: string; description?: string }>) {
+  compact = false,
+  scrollRef,
+}: PropsWithChildren<{
+  title: string;
+  description?: string;
+  compact?: boolean;
+  scrollRef?: Ref<ComponentRef<typeof ScrollView>>;
+}>) {
   const { width } = useAppDimensions();
   return (
     <ScrollView
+      ref={scrollRef}
       style={styles.scroll}
       contentContainerStyle={styles.scrollContent}
     >
-      <View style={styles.page}>
+      <View style={[styles.page, compact && { gap: 20, paddingTop: 16 }]}>
         <View style={styles.pageHeading}>
           <AppText
             accessibilityRole="header"
@@ -163,8 +178,17 @@ export function ActionLink({
       <LinkSurface
         baseStyle={[styles.action, secondary && styles.actionSecondary]}
       >
-        <AppText variant="label">{children}</AppText>
-        <Icon name="arrow" size={18} />
+        <AppText
+          variant="label"
+          style={{ color: secondary ? colors.ink : colors.white }}
+        >
+          {children}
+        </AppText>
+        <Icon
+          name="arrow"
+          size={18}
+          color={secondary ? colors.ink : colors.white}
+        />
       </LinkSurface>
     </Link>
   );
@@ -195,9 +219,9 @@ export function Destination({
 export const styles = StyleSheet.create({
   brand: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   mark: { width: 40, height: 40 },
-  scroll: { flex: 1, backgroundColor: colors.ivory },
+  scroll: { flex: 1, backgroundColor: colors.canvas },
   scrollContent: { flexGrow: 1 },
-  // Available canvas = viewport - rail (when expanded) - equal 24px gutters; cap at 1100px.
+  // Centered 1200px canvas with equal 24px gutters; no desktop rail.
   page: {
     width: '100%',
     maxWidth: layout.maxWidth,
@@ -212,10 +236,10 @@ export const styles = StyleSheet.create({
   panel: {
     padding: 24,
     borderRadius: radii.surface,
-    backgroundColor: colors.white,
+    backgroundColor: colors.neutral,
     gap: 16,
   },
-  notice: { backgroundColor: colors.lavender },
+  notice: { backgroundColor: colors.subtle },
   section: { gap: 16 },
   action: {
     flexDirection: 'row',
@@ -223,7 +247,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignSelf: 'flex-start',
     gap: 16,
-    backgroundColor: colors.tangerine,
+    backgroundColor: colors.action,
     minHeight: layout.touch,
     paddingVertical: 12,
     paddingHorizontal: 18,

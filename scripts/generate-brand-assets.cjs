@@ -12,14 +12,14 @@ const source = fs.readFileSync(
 );
 const output = path.join(root, 'assets/branding');
 const assets = [
-  ['icon.png', 1024, '#FFF7EC'],
+  ['icon.png', 1024, '#FFFFFF'],
   ['adaptive-foreground.png', 1024, undefined],
   ['splash-mark.png', 1024, undefined],
   ['mark.png', 256, undefined],
-  ['favicon.png', 64, '#FFF7EC'],
+  ['favicon.png', 64, '#FFFFFF'],
 ];
 const provenance = Buffer.from(
-  'impeccable:prompt\0Original Paninda geometric P and storefront awning; rasterized from assets/branding/paninda-mark.svg with scripts/generate-brand-assets.cjs using resvg 2.6.2. Authored for the Midnight Market brief; no external image or generative model.',
+  'impeccable:prompt\0Original Paninda geometric P and storefront awning; rasterized from assets/branding/paninda-mark.svg with scripts/generate-brand-assets.cjs using resvg 2.6.2. Recolored for the user-approved clean bright marketplace direction; no external image or generative model.',
 );
 const metadata = Buffer.alloc(provenance.length + 12);
 metadata.writeUInt32BE(provenance.length, 0);
