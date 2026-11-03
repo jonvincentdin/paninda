@@ -4,13 +4,19 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 // Local static-export preview only; no deployment or application API is provided.
-const root = path.resolve(__dirname, '../dist');
+const root = path.resolve(
+  __dirname,
+  '..',
+  process.env.PANINDA_PREVIEW_ROOT || 'dist',
+);
+const port = Number(process.env.PANINDA_PREVIEW_PORT || 4173);
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript',
   '.css': 'text/css',
   '.json': 'application/json',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
   '.ico': 'image/x-icon',
   '.svg': 'image/svg+xml',
   '.ttf': 'font/ttf',
@@ -53,6 +59,6 @@ const server = http.createServer((request, response) => {
     response.writeHead(400).end('Invalid request');
   }
 });
-server.listen(4173, '127.0.0.1', () =>
-  console.log('Paninda web preview: http://127.0.0.1:4173'),
+server.listen(port, '127.0.0.1', () =>
+  console.log(`Paninda web preview: http://127.0.0.1:${port}`),
 );

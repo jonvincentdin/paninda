@@ -85,7 +85,7 @@ export function HomeScreen() {
       <View style={styles.previewNotice}>
         <AppText variant="caption" style={shared.secondary}>
           Design preview · Sample products and AI-generated images. Shopping and
-          sign-in aren’t available yet.
+          checkout aren’t available yet. Open Account in Settings for sign-in.
         </AppText>
       </View>
       <View

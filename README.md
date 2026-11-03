@@ -2,7 +2,7 @@
 
 Paninda is a shared Android, iOS, and web application for neighborhood stores and customers in the Philippines, including sari-sari stores.
 
-**Current stage: M2, with a user-requested marketplace redesign before M3.** Home now offers search and category filtering over four clearly labeled sample products. White surfaces, restrained green, product photography and horizontal desktop navigation replace the original Midnight Market shell. Saved Stores, Your store, Settings and the component preview share the updated system. Live shopping, seller operations, authentication and database access are not implemented yet. The repository is private. See [redesign verification](docs/marketplace-redesign-verification.md), [M1 verification](docs/m1-verification.md), [M2 verification](docs/m2-verification.md) and the [component library](docs/components.md).
+**Current stage: M3 authentication and database foundation implemented and verified on web and hosted development.** The clean, bright marketplace remains the approved design. Account access now supports registration, sign-in, session restoration and sign-out when a development backend is configured. Profile/shop/membership migrations are applied to dedicated development Supabase; isolated and hosted permission tests pass. Real email confirmation and connected-browser authentication pass; native-device acceptance remains pending. Home still uses four clearly labeled sample products. Live shopping and seller operations remain future work. See [M3 verification](docs/m3-verification.md), [hosted setup](docs/m3-setup.md), [redesign verification](docs/marketplace-redesign-verification.md) and the [component library](docs/components.md).
 
 ## Intended product
 
@@ -15,7 +15,7 @@ These are planned capabilities, not claims of existing functionality. See the [m
 
 ## Stack and architecture
 
-Expo SDK 58, React Native 0.88, React 19.3, Expo Router, React Native Web, strict TypeScript, npm, Jest with `jest-expo`, ESLint, Prettier, and GitHub Actions. Supabase's client package is installed for the future backend integration; M0 makes no database requests.
+Expo SDK 58, React Native 0.88, React 19.3, Expo Router, React Native Web, strict TypeScript, npm, Jest with `jest-expo`, ESLint, Prettier, and GitHub Actions. Supabase Auth handles configured account sessions; PGlite runs isolated SQL policy tests without Docker.
 
 Routes live in `app/`, screen content in `src/screens/`, shared presentation in `src/components/`, theme foundations in `src/theme/`, and configuration in `src/lib/config/`. Features and platform adapters will be added when they have real behavior. Read [architecture](docs/architecture.md) and [ADR 0001](docs/decisions/0001-shared-expo-foundation.md).
 
@@ -64,7 +64,7 @@ Run `npm.cmd run test:design` for shared component behavior and `npm.cmd run tes
 
 After Expo account/project setup, confirmed application identifiers and signing configuration, an Android test APK uses `npx.cmd eas-cli@latest build --platform android --profile preview`; a production AAB uses `--profile production`. iOS cloud builds use `--platform ios` with the appropriate profile and Apple credentials. These builds have **not** been produced in M0. [Build and web deployment guide](docs/deployment.md).
 
-Database migrations will be versioned under `supabase/migrations/` starting in M3. No tables, seeds, policies or hosted database are provisioned by M0. The normal workflow uses hosted development Supabase; Docker is only an optional local testing route. [Database guide](docs/database.md).
+The M3 identity migration is versioned under `supabase/migrations/`. The identity migration is applied to development; see M3 verification for acceptance evidence. The normal workflow uses hosted development Supabase; Docker is optional. Run `npm.cmd run test:rls` for isolated policy tests and follow the [database guide](docs/database.md) before applying migrations.
 
 ## Project documentation
 

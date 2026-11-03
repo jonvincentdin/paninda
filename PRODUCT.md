@@ -22,7 +22,7 @@ Customers may use phones for quick visits; sellers may work from phones or large
 
 ## Capabilities and Constraints
 
-M1 provides navigation, font loading, startup validation and initial app assets. M2 adds shared presentation components and a fictional, local-only component preview. The user-requested redesign adds Home search, category filters and details over four unpriced sample products; this is a design demonstration, not live shop discovery. Authentication, Supabase provisioning, data migrations, real store catalogs and transactions remain later work. Preview destinations must explain that boundary. Use the term Saved Stores. Docker is optional; hosted Supabase is the agreed backend workflow.
+M1 provides navigation, font loading, startup validation and initial app assets. M2 adds shared presentation components and a fictional, local-only component preview. The user-requested redesign adds Home search, category filters and details over four unpriced sample products; this is a design demonstration, not live shop discovery. M3 implements account flows, session storage and initial identity migrations with isolated policy tests. A dedicated hosted development project is linked and migrated; live Auth and RLS tests pass. Real inbox confirmation and browser authentication pass; native-device acceptance remains outstanding. Real store catalogs and transactions are later milestones. Use the term Saved Stores. Docker is optional; hosted Supabase is the agreed backend workflow.
 
 ## Brand Commitments
 

@@ -12,6 +12,9 @@ Use semantic versioning once releases begin. Unreleased changes do not imply dep
 
 ### Added
 
+- M3 account registration/sign-in/sign-out, session restoration, native secure storage and configuration-aware recovery.
+- Identity migration and isolated PostgreSQL RLS tests for profiles and shop memberships. Hosted migration and live Auth/RLS tests pass; real inbox confirmation and browser authentication pass; native acceptance remains pending.
+
 - M2 accessible component library and fictional interactive preview for controls, product displays, feedback and confirmation.
 - Keyboard selector/dialog verification, component interaction tests, monochrome brand asset and API documentation.
 

@@ -27,9 +27,10 @@ export default function About() {
             Still in preparation
           </AppText>
           <AppText>
-            Accounts, real stores, product discovery, inventory and reservations
-            are not connected. This build does not create orders, take payments
-            or store personal shopping data.
+            Account access requires a configured development backend. Real
+            stores, product discovery, inventory and reservations are still in
+            preparation. This build does not create orders, take payments or
+            store personal shopping data.
           </AppText>
         </View>
         <ActionLink href="/">Back to Home</ActionLink>

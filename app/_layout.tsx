@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppFonts } from '@/theme/fonts';
+import { AuthProvider } from '@/lib/auth/provider';
 import { publicConfig } from '@/lib/config/environment';
 import { colors, layout } from '@/theme/tokens';
 import {
@@ -38,44 +39,47 @@ export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
 export default function RootLayout() {
   return (
     <AppFonts>
-      <SafeAreaView edges={['top', 'left', 'right']} style={styles.root}>
-        <StatusBar style="dark" />
-        <View style={styles.header}>
-          <Link href="/" asChild>
-            <Pressable
-              accessibilityLabel="Paninda Home"
-              style={styles.brandLink}
-            >
-              <Brand />
-            </Pressable>
-          </Link>
-          <AppText variant="caption" style={shared.secondary}>
-            Neighborhood marketplace
-          </AppText>
-        </View>
-        {publicConfig.status === 'invalid' && (
-          <View style={styles.configNotice}>
-            <AppText accessibilityRole="alert">
-              Connection setup needs attention. You can still explore this
-              preview.
+      <AuthProvider>
+        <SafeAreaView edges={['top', 'left', 'right']} style={styles.root}>
+          <StatusBar style="dark" />
+          <View style={styles.header}>
+            <Link href="/" asChild>
+              <Pressable
+                accessibilityLabel="Paninda Home"
+                style={styles.brandLink}
+              >
+                <Brand />
+              </Pressable>
+            </Link>
+            <AppText variant="caption" style={shared.secondary}>
+              Neighborhood marketplace
             </AppText>
-            <ActionLink href="/settings" secondary>
-              Review setup
-            </ActionLink>
           </View>
-        )}
-        <Stack
-          screenOptions={{
-            headerShown: false,
-            contentStyle: { backgroundColor: colors.canvas },
-            animation: 'none',
-          }}
-        >
-          <Stack.Screen name="(main)" />
-          <Stack.Screen name="about" />
-          <Stack.Screen name="design-system" />
-        </Stack>
-      </SafeAreaView>
+          {publicConfig.status === 'invalid' && (
+            <View style={styles.configNotice}>
+              <AppText accessibilityRole="alert">
+                Connection setup needs attention. You can still explore this
+                preview.
+              </AppText>
+              <ActionLink href="/settings" secondary>
+                Review setup
+              </ActionLink>
+            </View>
+          )}
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              contentStyle: { backgroundColor: colors.canvas },
+              animation: 'none',
+            }}
+          >
+            <Stack.Screen name="(main)" />
+            <Stack.Screen name="about" />
+            <Stack.Screen name="design-system" />
+            <Stack.Screen name="account" />
+          </Stack>
+        </SafeAreaView>
+      </AuthProvider>
     </AppFonts>
   );
 }

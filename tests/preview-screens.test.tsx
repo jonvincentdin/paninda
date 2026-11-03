@@ -14,7 +14,7 @@ describe('M1 preview boundaries', () => {
       screen.getByRole('link', { name: /What’s in this preview/ }),
     ).toBeTruthy();
     expect(
-      screen.getByText(/Shopping and sign-in aren’t available/),
+      screen.getByText(/Shopping and checkout aren’t available/),
     ).toBeTruthy();
   });
   it('distinguishes unavailable saving from an empty signed-in collection', async () => {

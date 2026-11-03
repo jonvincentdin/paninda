@@ -17,7 +17,11 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "jest",
-    "test:ci": "node --test tests/toolchain-compatibility.test.cjs && jest --ci --runInBand --coverage",
+    "test:ci": "node --test tests/toolchain-compatibility.test.cjs tests/rls.test.mjs && jest --ci --runInBand --coverage",
+    "test:rls": "node --test tests/rls.test.mjs",
+    "test:auth:web": "node scripts/check-auth.mjs",
+    "test:auth:fixture": "node scripts/check-auth-fixture.mjs",
+    "test:auth:hosted": "node scripts/check-auth-hosted.mjs",
     "check:expo": "expo install --check && expo config --type public",
     "build:web": "expo export --platform web",
     "preview:web": "node scripts/serve-web.cjs",
@@ -41,6 +45,7 @@
     "expo-font": "~58.0.11",
     "expo-linking": "~58.0.15",
     "expo-router": "~58.0.29",
+    "expo-secure-store": "~58.0.2",
     "expo-splash-screen": "~58.0.12",
     "expo-status-bar": "~58.0.4",
     "react": "19.3.0",
@@ -52,6 +57,7 @@
     "react-native-web": "~0.21.4"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.5.14",
     "@resvg/resvg-js": "2.6.2",
     "@testing-library/react-native": "^14.1.0",
     "@types/jest": "30.0.0",
@@ -63,6 +69,7 @@
     "jest": "~30.5.2",
     "jest-expo": "~58.0.13",
     "prettier": "3.9.10",
+    "supabase": "2.122.0",
     "typescript": "~6.0.3"
   }
 }

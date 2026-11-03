@@ -4,9 +4,9 @@
 
 Paninda uses one Expo SDK 58 project for Android, iOS, and web. Expo Router owns routes; React Native Web renders shared primitives in the browser. Keep screen components focused on presentation and orchestration. Put business validation, data access and platform adapters outside routes.
 
-M1 expands the M0 baseline into a customer-first application shell. The root loads fonts and validates public configuration. `(main)` owns Home, Saved Stores, Your store and Settings; `/about` describes the preview and unknown URLs offer recovery. Missing configuration leaves the preview usable; invalid configuration displays a safe setup notice. No Supabase client is initialized, database contacted, user authenticated or commerce simulated.
+The root loads fonts and validates public configuration. `(main)` owns Home, Saved Stores, Your store and Settings; `/account` owns the M3 account flow. Missing configuration leaves guest browsing usable; invalid configuration displays a safe setup notice. After mount, AuthProvider initializes a singleton Supabase client only for valid public configuration. Session events update the account UI, with a generation/event guard against stale restoration. Client session state is presentation, never authorization; RLS governs records.
 
-Shared font and breakpoint hooks keep the server export and initial browser render consistent. The SDK 58 HTML wrapper preserves Expo's server document nodes. Tabs use the router's platform-aware pressable to preserve browser modifier keys and prevent duplicate history entries; web uses full history and native uses tab history. Layout switches to a 224px side rail at 900px and otherwise uses bottom navigation.
+Shared font and breakpoint hooks keep the server export and initial browser render consistent. The SDK 58 HTML wrapper preserves Expo's server document nodes. Tabs preserve browser modifier keys and history. The approved redesign uses horizontal desktop navigation at 900px and bottom navigation on narrower screens. Account forms inherit existing tokens and controls.
 
 | Location               | Responsibility                                                        |
 | ---------------------- | --------------------------------------------------------------------- |
