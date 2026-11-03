@@ -1,5 +1,29 @@
 # Testing and verification
 
+## M3 account and authorization checks
+
+`npm run test:ci` includes 41 Jest app tests and four Node tests, including an
+isolated PostgreSQL migration/RLS test. `npm run test:rls` runs the SQL boundary
+test without Docker. A minimal Auth fixture supplies identity for these tests.
+
+`npm run test:auth:web` checks an unconfigured export at four widths; when local
+public configuration exists, build this export with `EXPO_NO_DOTENV=1` and the two
+public variables unset. `npm run test:auth:fixture` checks registration, errors,
+confirmation, refresh restoration and sign-out using intercepted synthetic
+responses. The separate fixture export uses port 4181; see CI for its exact
+environment. Never point the fixture harness at a real project.
+
+`npm run test:auth:hosted` is opt-in and restricted to the Paninda development
+reference. Supply `PANINDA_TEST_PROJECT_REF`, `PANINDA_TEST_PUBLIC_KEY` and
+`PANINDA_TEST_SECRET_KEY` only through the process environment. It creates synthetic
+users and shops, checks live Auth and Data API boundaries, and deletes its fixtures
+in `finally`. It does not send mail and does not run in ordinary PR CI. Never log
+credentials or place the privileged key in an Expo variable. It verifies refresh
+token revocation, not instant revocation of previously issued access JWTs.
+
+Browser evidence is in `.work/m3-browser`; hosted evidence in `.work/m3-hosted`.
+Browser success does not establish native secure storage or keyboard behavior.
+
 ## Required local checks
 
 Use the Node/npm versions documented in development setup and begin with `npm.cmd ci`.

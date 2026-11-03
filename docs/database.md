@@ -1,8 +1,31 @@
 # Database and hosted Supabase workflow
 
-## M0 status
+## M3 status
 
-No Supabase project, schema, migration, RLS policy, storage bucket or seed data has been created. The client library is installed but unused until M3. Do not infer backend readiness from `.env.example` or from the configuration preview.
+The identity migration is applied to the dedicated Paninda development project. Client authentication, live Auth and hosted Data API authorization tests pass. Follow [M3 setup](m3-setup.md) and [verification](m3-verification.md) for remaining email/native acceptance and reproducible evidence.
+
+## Initial migration contract
+
+`20261102000100_identity_foundation.sql` creates:
+
+| Table        | Keys and constraints                                                                                            | Access and deletion                                                                                                     |
+| ------------ | --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| profiles     | Auth user UUID primary key; display name up to 80 characters; created/updated timestamps                        | Read own row, update own display name only. Auth-user deletion cascades unless a membership restricts profile deletion. |
+| shops        | UUID primary key; trimmed nonempty name up to 120 characters; created/updated timestamps; nullable archive time | Members read their shops. No client writes. Referenced shops cannot be hard-deleted.                                    |
+| shop_members | Composite shop/user key; owner, manager or staff role; creation time; user/shop lookup index                    | Users read only their own memberships. No client writes or self-assignment. User/shop foreign keys restrict deletion.   |
+
+All three tables enable RLS and explicitly revoke anonymous access. Shop RLS uses
+the caller's visible membership rows without recursive policies or privileged
+membership helpers. The Auth insert trigger creates an empty profile and ignores
+user-editable metadata. Its security-definer function has an empty search path
+and no client execution grant. Timestamps are maintained by triggers. Membership
+administration, owner-transfer invariants and their audit trail belong to M5;
+no UI or API for them ships in M3. Trusted synthetic fixtures are test-only.
+
+Rollback before a shared deployment can discard the disposable test database.
+After applying to a shared project, use reviewed forward migrations; do not drop
+profiles or Auth triggers casually. Shops should be archived before any later
+transaction model adds further retention rules.
 
 The agreed development workflow uses hosted Supabase. Docker is optional for running an isolated local stack; it is not required to begin Paninda or maintain this repository.
 

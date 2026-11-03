@@ -8,8 +8,10 @@ import {
 } from '@/components/ui';
 import type { PublicConfig } from '@/lib/config/public-config';
 import { colors } from '@/theme/tokens';
+import { useAuth } from '@/lib/auth/provider';
 
 export function SettingsScreen({ config }: { config: PublicConfig }) {
+  const { session, status } = useAuth();
   return (
     <Page
       title="Settings"
@@ -20,9 +22,15 @@ export function SettingsScreen({ config }: { config: PublicConfig }) {
           Account
         </AppText>
         <AppText>
-          Sign-in and account preferences are not available yet. You’re
-          exploring a preview without a signed-in account.
+          {session
+            ? 'You’re signed in to Paninda.'
+            : status === 'loading'
+              ? 'Restoring your session…'
+              : 'Browse as a guest, or open Account to sign in.'}
         </AppText>
+        <ActionLink href="/account" secondary>
+          Open Account
+        </ActionLink>
       </View>
       <View style={styles.panel}>
         <AppText accessibilityRole="header" aria-level={2} variant="heading">
