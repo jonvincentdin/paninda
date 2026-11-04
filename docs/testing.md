@@ -69,3 +69,17 @@ Web export does not verify layout, keyboard focus, external links, safe areas, c
 At M3, test RLS using realistic restricted identities, not only an owner/service-role connection. At transactional milestones, test shop isolation, negative quantities, insufficient stock, concurrent requests, retries, idempotency, partial fulfillment and receipt privacy. Use isolated non-production infrastructure and synthetic records. A missing backend is a blocked test, not a pass.
 
 Document command, environment, result, failure details and any unresolved limitation in each milestone report.
+
+## M4 discovery
+
+`npm.cmd run test:discovery:web` uses the same isolated fake-backend export and
+port 4181 as the Auth fixture suite. CI runs both serially. Set EXPO_NO_DOTENV=1,
+EXPO_PUBLIC_SUPABASE_URL=https://auth-preview.invalid and
+EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_browser_fixture_only when
+exporting. Do not run this harness against a real configured export.
+
+`npm.cmd run test:discovery:hosted` is opt-in, requires the exact development
+project reference and transient test secret/public keys in process environment,
+and removes its own synthetic records. It never runs in ordinary PR CI. See the
+script's environment guards and M4 verification for scope. Baseline browser suites
+on port 4173 require an unconfigured export (EXPO_NO_DOTENV=1, public variables unset).

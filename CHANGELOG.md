@@ -8,9 +8,15 @@ Use semantic versioning once releases begin. Unreleased changes do not imply dep
 
 - User-selected clean, bright marketplace theme replaces Midnight Market: white canvas, charcoal controls, restrained green, horizontal desktop navigation and responsive product grid.
 - Home supports search, categories and accessible details over four unpriced fictional products with generated sample imagery; no live commerce or account data is implied.
-- Expo-compatible patch updates: Expo 58.0.22, dev client 58.0.18, Router 58.0.29 and screens 4.30.1. Toolchain validation tests follow the CLI's moved JSON Schema/MCP APIs without removing negative cases.
+- Expo-compatible updates include Expo 58.0.23, Router 58.0.30, safe-area context 5.11.1 and the camera adapter. Toolchain validation tests follow the CLI's moved JSON Schema/MCP APIs without removing negative cases.
 
 ### Added
+
+- M4 published store/product discovery, server-side search/filtering, shop prices,
+  owner-isolated Saved Stores, canonical GTIN identifiers and safe code entry.
+- Opt-in native camera adapter with manual web fallback; camera hardware acceptance
+  remains pending. Hosted discovery/RLS tests clean up disposable fixtures, and
+  synthetic browser contracts cover four widths.
 
 - M3 account registration/sign-in/sign-out, session restoration, native secure storage and configuration-aware recovery.
 - Identity migration and isolated PostgreSQL RLS tests for profiles and shop memberships. Hosted migration and live Auth/RLS tests pass; real inbox confirmation and browser authentication pass; native acceptance remains pending.

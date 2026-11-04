@@ -2,7 +2,7 @@
 
 Paninda is a shared Android, iOS, and web application for neighborhood stores and customers in the Philippines, including sari-sari stores.
 
-**Current stage: M3 authentication and database foundation implemented and verified on web and hosted development.** The clean, bright marketplace remains the approved design. Account access now supports registration, sign-in, session restoration and sign-out when a development backend is configured. Profile/shop/membership migrations are applied to dedicated development Supabase; isolated and hosted permission tests pass. Real email confirmation and connected-browser authentication pass; native-device acceptance remains pending. Home still uses four clearly labeled sample products. Live shopping and seller operations remain future work. See [M3 verification](docs/m3-verification.md), [hosted setup](docs/m3-setup.md), [redesign verification](docs/marketplace-redesign-verification.md) and the [component library](docs/components.md).
+**Current stage: M4 customer discovery implemented.** Connected builds browse published stores/products, show shop prices, save stores per account and resolve safe product/store codes. Unconfigured builds retain labeled samples. Hosted development permission checks pass; native camera/device acceptance remains pending. See [M4 verification](docs/m4-verification.md), [M3 setup](docs/m3-setup.md) and [the roadmap](docs/roadmap.md).
 
 ## Intended product
 

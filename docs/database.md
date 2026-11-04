@@ -2,7 +2,7 @@
 
 ## M3 status
 
-The identity migration is applied to the dedicated Paninda development project. Client authentication, live Auth and hosted Data API authorization tests pass. Follow [M3 setup](m3-setup.md) and [verification](m3-verification.md) for remaining email/native acceptance and reproducible evidence.
+The identity migration is applied to the dedicated Paninda development project. Client authentication, live Auth and hosted Data API authorization tests pass. Follow [M3 setup](m3-setup.md) and [verification](m3-verification.md) for remaining native acceptance and reproducible evidence.
 
 ## Initial migration contract
 
@@ -67,3 +67,21 @@ Already-applied shared migrations are immutable. Fix with a new forward migratio
 Provision separate development, preview/staging and production projects as needed. Keep database passwords and privileged keys in the appropriate secure service, not Expo environment variables. Use publishable keys in the app and authenticated test identities to verify RLS. Generated database types belong in the repository once an actual schema exists; do not invent them in advance.
 
 See [Supabase migrations](https://supabase.com/docs/guides/deployment/database-migrations) and [Supabase local/hosted development](https://supabase.com/docs/guides/local-development/cli/getting-started). Local migration/database checks are not marked as passed in M0.
+
+## M4 discovery schema
+
+See [M4 contract](m4-discovery-brief.md) and [verification](m4-verification.md).
+Migrations 20261104000100 and 20261104000200 are applied to hosted development.
+Products have UUID identity and constrained category/unit/description; identifiers
+use globally unique, checksum-valid GTIN-14 barcodes. Shop products use a composite
+shop/product key, nonnegative integer centavos and constrained availability.
+Referenced shops/products cannot be deleted while offerings exist. Identifiers
+cascade on product deletion; saved rows cascade on user/shop deletion.
+
+Public shop columns are explicitly granted; created_at and future private columns
+are not anonymous-readable by default. New shops and products default unpublished,
+and offerings default unlisted. Saved Stores uses a composite user/shop key and
+owner-only read/insert/delete RLS. Duplicate saves use conflict-do-nothing. Client
+catalog writes remain denied. Indexes support publication, category and relation
+lookups; paging is bounded to twelve displayed rows with deterministic ordering.
+No stock quantities, reservations or payment mutations are introduced.

@@ -10,6 +10,8 @@ import {
 import { SearchField } from '@/components/design-system/controls';
 import { colors, layout, radii } from '@/theme/tokens';
 import { useAppDimensions } from '@/theme/responsive';
+import { useAuth } from '@/lib/auth/provider';
+import { DiscoveryScreen } from '@/screens/discovery';
 import {
   categories,
   sampleProducts,
@@ -17,6 +19,11 @@ import {
 } from '@/lib/catalog-preview';
 
 export function HomeScreen() {
+  const { status } = useAuth();
+  return status === 'unconfigured' ? <PreviewHome /> : <DiscoveryScreen />;
+}
+
+function PreviewHome() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All products');
   const [selected, setSelected] = useState<string | null>(null);

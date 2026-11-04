@@ -1,4 +1,4 @@
-﻿---
+---
 name: Paninda Clean Bright Marketplace
 description: Clean bright neighborhood marketplace.
 colors:
@@ -151,7 +151,9 @@ The page canvas is centered, width 100%, capped at 1200px including equal 24px g
 
 At 900px and above, a 64px horizontal navigation bar occupies the top with matching scene padding. Below 900px, tabs move to the bottom with height max(96px, 84px * fontScale), 4px top and 8px bottom padding. Tab items retain 4px margins and at least 48px touch height. There is no desktop sidebar. Navigation safe areas still require device verification.
 
-The sample catalog is four columns at 1000px and above, and two below. Each item has 8px outer padding, producing 16px gutters; square image wells contain images without cropping. Category controls wrap. Shared body text remains capped at 600px. General content rows wrap with 24px gaps and 240px minimum columns.
+Configured M4 Home uses three offering columns at 1000px and above, two at 600 to 999px, and one below 600px. Columns occupy 32%, 49% or 100% of the content width respectively, with 2% horizontal and 16px vertical gaps. Store results and routed detail listings remain stacked. Search spans the available width; filter fields retain the shared readable measure and action rows wrap.
+
+The unconfigured sample preview retains the historical four columns at 1000px and above, and two below. Each item has 8px outer padding, producing 16px gutters; square image wells contain images without cropping. Category controls wrap. Shared body text remains capped at 600px. General content rows wrap with 24px gaps and 240px minimum columns.
 
 ## Elevation & Depth
 
@@ -185,9 +187,31 @@ A heading and supporting description form a flexible copy column with a 6px gap.
 
 Home, Saved Stores, Your store and Settings remain persistent destinations. Selected tabs use soft neutral with charcoal labels and icons; inactive tabs use secondary text. Labels use caption typography. Desktop labels sit beside their icons; compact labels sit below. Expo Router supplies route selection and semantics; preserve selection on direct navigation and browser history.
 
-### Catalog search and samples
+### Discovery search and results (M4)
 
-Home's labeled search uses a 56px-minimum-height neutral field spanning the available content width. Category buttons have 48px minimum height and 16px horizontal padding; selection adds a neutral fill, green label and accessible pressed state. The polite result count updates when local filters change.
+Configured Home uses the shared white SearchField across the available content width, with a visible label that follows the Stores/Products choice. Search or keyboard submission applies the typed name and area; category and availability choices update product results immediately. Filters begin collapsed behind Show filters. Area is shared across modes; category and Listed as available are product-only choices. Clear filters resets the query, area, category, availability and page. Controls wrap and retain shared keyboard and selected-state behavior.
+
+Store results reuse flat neutral panels with a name, supplied area or Location not provided, and a View store link. Offering cards reuse those panels for product name, unit, shop, PHP price and an explicit availability statement followed by Confirm with the store. Product details and View store are separate routed actions that wrap inside the card. These are supplied listing prices and availability, not counted inventory or purchase controls. Current offering cards do not render imagery; do not substitute the fictional sample photos for real listings.
+
+Loading text, retry alerts, explicit no-match copy and bounded page navigation distinguish loading, errors and an empty published catalog. Configured requests never fall back to sample results on an empty response or connection error.
+
+### Store and product detail pages (M4)
+
+Store identity, supplied description, area, hours and the Save store action precede searchable offerings. Missing area/hours are stated. Product details show identity, unit/category, supplied description, selectable identifiers and store offerings. Both routes validate identifiers and provide unavailable-record and return-to-browsing states. Store codes are selectable and explicitly do not confirm payment.
+
+### Saved Stores (M4)
+
+Guests see an explicit sign-in action. Signed-in lists and save controls are keyed to the current user so a session change resets their displayed state; server owner-only policies remain the authorization boundary. Store pages show checking, save/remove, busy, failure and confirmed-saved states. The list distinguishes no saved stores from loading or failure, provides removal and paging, and keeps an unavailable store removable without showing its private details. Reuse the shared panel, secondary action and alert treatments.
+
+### Code entry (M4)
+
+Scan or enter a code always includes a labeled manual field, supported-format hint, Open code action and Browse stores return link. Web uses paste/manual entry; the native camera path is opt-in and still requires hardware acceptance. Only validated Paninda shop/product destinations, same-origin web detail links and supported checksum-valid numeric barcodes resolve. Rejected external/payment codes, no published barcode match and lookup failures have explicit alert copy. Code lookup never implies payment or inventory confirmation.
+
+### Sample catalog preview (historical redesign; unconfigured builds)
+
+The 2026-10-31 sample-only Home remains available only when backend configuration is absent. Its behavior below is preview-specific, not the configured M4 discovery contract.
+
+The preview's labeled search uses a 56px-minimum-height neutral field spanning the available content width. Category buttons have 48px minimum height and 16px horizontal padding; selection adds a neutral fill, green label and accessible pressed state. The polite result count updates when local filters change.
 
 Sample cards use surface corners, square neutral image wells and contained images. Hover adds a neutral background; press uses shared opacity and keyboard focus uses the global outline. Opening a sample reveals an inline neutral detail panel, focuses it and scrolls it into view without animation. Closing restores focus to the originating product. Filtering clears the detail. Search and category matches operate only on fictional local fixtures; no prices, inventory, accounts or shopping are connected.
 
