@@ -14,6 +14,65 @@ export type Database = {
   };
   public: {
     Tables: {
+      product_identifiers: {
+        Row: {
+          barcode: string;
+          created_at: string;
+          product_id: string;
+        };
+        Insert: {
+          barcode: string;
+          created_at?: string;
+          product_id: string;
+        };
+        Update: {
+          barcode?: string;
+          created_at?: string;
+          product_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'product_identifiers_product_id_fkey';
+            columns: ['product_id'];
+            isOneToOne: false;
+            referencedRelation: 'products';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      products: {
+        Row: {
+          category: string;
+          created_at: string;
+          description: string;
+          id: string;
+          is_published: boolean;
+          name: string;
+          unit: string;
+          updated_at: string;
+        };
+        Insert: {
+          category: string;
+          created_at?: string;
+          description?: string;
+          id?: string;
+          is_published?: boolean;
+          name: string;
+          unit: string;
+          updated_at?: string;
+        };
+        Update: {
+          category?: string;
+          created_at?: string;
+          description?: string;
+          id?: string;
+          is_published?: boolean;
+          name?: string;
+          unit?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       profiles: {
         Row: {
           created_at: string;
@@ -34,6 +93,39 @@ export type Database = {
           updated_at?: string;
         };
         Relationships: [];
+      };
+      saved_stores: {
+        Row: {
+          created_at: string;
+          shop_id: string;
+          user_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          shop_id: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          shop_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'saved_stores_shop_id_fkey';
+            columns: ['shop_id'];
+            isOneToOne: false;
+            referencedRelation: 'shops';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'saved_stores_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       shop_members: {
         Row: {
@@ -71,25 +163,79 @@ export type Database = {
           },
         ];
       };
+      shop_products: {
+        Row: {
+          availability: string;
+          is_listed: boolean;
+          price_centavos: number;
+          product_id: string;
+          shop_id: string;
+          updated_at: string;
+        };
+        Insert: {
+          availability?: string;
+          is_listed?: boolean;
+          price_centavos: number;
+          product_id: string;
+          shop_id: string;
+          updated_at?: string;
+        };
+        Update: {
+          availability?: string;
+          is_listed?: boolean;
+          price_centavos?: number;
+          product_id?: string;
+          shop_id?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'shop_products_product_id_fkey';
+            columns: ['product_id'];
+            isOneToOne: false;
+            referencedRelation: 'products';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'shop_products_shop_id_fkey';
+            columns: ['shop_id'];
+            isOneToOne: false;
+            referencedRelation: 'shops';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       shops: {
         Row: {
           archived_at: string | null;
+          area: string;
+          business_hours: string;
           created_at: string;
+          description: string;
           id: string;
+          is_published: boolean;
           name: string;
           updated_at: string;
         };
         Insert: {
           archived_at?: string | null;
+          area?: string;
+          business_hours?: string;
           created_at?: string;
+          description?: string;
           id?: string;
+          is_published?: boolean;
           name: string;
           updated_at?: string;
         };
         Update: {
           archived_at?: string | null;
+          area?: string;
+          business_hours?: string;
           created_at?: string;
+          description?: string;
           id?: string;
+          is_published?: boolean;
           name?: string;
           updated_at?: string;
         };
@@ -100,7 +246,7 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
-      [_ in never]: never;
+      valid_gtin14: { Args: { value: string }; Returns: boolean };
     };
     Enums: {
       [_ in never]: never;

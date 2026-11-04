@@ -77,6 +77,9 @@ export default function RootLayout() {
             <Stack.Screen name="about" />
             <Stack.Screen name="design-system" />
             <Stack.Screen name="account" />
+            <Stack.Screen name="shop" />
+            <Stack.Screen name="product" />
+            <Stack.Screen name="scan" />
           </Stack>
         </SafeAreaView>
       </AuthProvider>

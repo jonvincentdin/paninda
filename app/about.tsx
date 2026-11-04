@@ -17,9 +17,9 @@ export default function About() {
             Available now
           </AppText>
           <AppText>
-            Explore Home, Saved Stores, Your store and Settings. The layout
-            adapts to phones and larger screens, with a shared navigation
-            structure.
+            With a connected backend, browse published stores and products,
+            compare store prices, open product codes and keep Saved Stores after
+            signing in. Unconfigured builds show labeled sample products.
           </AppText>
         </View>
         <View style={styles.section}>
@@ -27,10 +27,9 @@ export default function About() {
             Still in preparation
           </AppText>
           <AppText>
-            Account access requires a configured development backend. Real
-            stores, product discovery, inventory and reservations are still in
-            preparation. This build does not create orders, take payments or
-            store personal shopping data.
+            Seller tools, inventory and reservations are still in preparation.
+            This build does not create orders or take payments. Store listings
+            describe availability; confirm it with the store before visiting.
           </AppText>
         </View>
         <ActionLink href="/">Back to Home</ActionLink>
