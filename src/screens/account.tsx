@@ -104,9 +104,12 @@ export function AccountScreen() {
             <>
               <AppText variant="heading">Signed in</AppText>
               <AppText>{session.user.email ?? 'Paninda account'}</AppText>
+              <AppText variant="caption">Your account ID</AppText>
+              <AppText selectable>{session.user.id}</AppText>
               <AppText>
                 Shop access depends on your memberships. Signing in does not
-                create a seller workspace.
+                create a seller workspace. Share your account ID with a shop
+                owner when they need to add you to their team.
               </AppText>
               <Button
                 busy={busy}

@@ -85,3 +85,17 @@ owner-only read/insert/delete RLS. Duplicate saves use conflict-do-nothing. Clie
 catalog writes remain denied. Indexes support publication, category and relation
 lookups; paging is bounded to twelve displayed rows with deterministic ordering.
 No stock quantities, reservations or payment mutations are introduced.
+
+## M5 seller inventory and reference photos
+
+Migrations 20261105000100–20261105000400 extend M4 with private inventory balances,
+append-only movements/audit, per-actor idempotent commands, optimistic revisions,
+role checks under shop locks and similar-name search. Public offerings still do
+not expose stock quantities. Existing offerings start at zero until counted.
+
+`product_photos` stores compressed-image metadata; `product_photo_features` is
+service-only. The private `product-photos` bucket permits reads through visible
+metadata and denies client writes. Trusted photo RPCs recheck the catalog-owning
+shop role, eight-photo limit, dimensions, bytes and duplicate hash under a lock.
+Deletion removes searchable features before object cleanup. See the
+[M5 integrity contract](m5-seller-brief.md) and [verification](m5-verification.md).

@@ -2,7 +2,7 @@
 
 Paninda is a shared Android, iOS, and web application for neighborhood stores and customers in the Philippines, including sari-sari stores.
 
-**Current stage: M4 customer discovery implemented.** Connected builds browse published stores/products, show shop prices, save stores per account and resolve safe product/store codes. Unconfigured builds retain labeled samples. Hosted development permission checks pass; native camera/device acceptance remains pending. See [M4 verification](docs/m4-verification.md), [M3 setup](docs/m3-setup.md) and [the roadmap](docs/roadmap.md).
+**Current stage: M5 seller workspace and photo search.** Connected builds support shop/team management, inventory adjustments, history and compressed multi-photo product references. PaddleClas matches stored reference photos for customer/seller search only; product creation is manual. Hosted development and local CPU recognition have been exercised with disposable synthetic fixtures. Native hardware acceptance, real-product accuracy evaluation and public recognition hosting remain pending. See [M5 verification](docs/m5-verification.md), [photo service setup](services/recognition/README.md) and [the roadmap](docs/roadmap.md). Stop after M5; M6 has not started.
 
 ## Intended product
 

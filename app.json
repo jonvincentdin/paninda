@@ -30,7 +30,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow Paninda to scan store and product codes.",
+          "cameraPermission": "Allow Paninda to photograph products for identification.",
           "microphonePermission": false,
           "recordAudioAndroid": false
         }

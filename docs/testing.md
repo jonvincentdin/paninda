@@ -83,3 +83,17 @@ project reference and transient test secret/public keys in process environment,
 and removes its own synthetic records. It never runs in ordinary PR CI. See the
 script's environment guards and M4 verification for scope. Baseline browser suites
 on port 4173 require an unconfigured export (EXPO_NO_DOTENV=1, public variables unset).
+
+## M5 seller and reference photos
+
+`npm.cmd run test:seller:web` uses the same isolated port 4181 export with
+`EXPO_PUBLIC_PRODUCT_RECOGNITION_URL=http://127.0.0.1:9411/recognize` added at build
+time. Its model, database and Storage requests are intercepted synthetic fixtures.
+CI runs this after the Auth/discovery fixtures. Screenshots include scrolled photo
+states because React Native's scroll container is not a full-page browser document.
+
+`npm.cmd run test:seller:hosted` and `npm.cmd run test:photos:hosted` are opt-in
+development checks with transient environment credentials and fixture cleanup.
+The photo test requires the local Paddle service. Python tests and model setup
+are documented in the service README. Never infer real-world recognition accuracy
+from synthetic images or native camera support from browser fixtures.

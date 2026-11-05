@@ -21,4 +21,4 @@ M1 implements the customer-first scaffold confirmed by the user, with initial br
 
 Before M3, the user requested a replacement theme and layout, selecting a clean, bright marketplace with prominent search and product browsing. This revises the M1/M2 presentation rather than advancing milestones. The [redesign brief](marketplace-redesign-brief.md) supersedes Midnight Market's visual requirements; [verification](marketplace-redesign-verification.md) tracks the local-only sample catalog and current evidence.
 
-M4 was authorized on 2026-11-04. Discovery, Saved Stores and code entry evidence is tracked in [M4 verification](m4-verification.md). M5 is not started.
+M4 was authorized on 2026-11-04. Historical discovery, Saved Stores and code entry evidence is tracked in [M4 verification](m4-verification.md). M5 implements seller inventory, roles/history, compressed multi-photo references and search-only PaddleClas recognition; see [M5 verification](m5-verification.md). The user explicitly requires stopping after M5. M6 is not authorized.

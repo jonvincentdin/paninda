@@ -9,14 +9,9 @@ import {
   Problem,
 } from '@/components/discovery';
 import { useAuth } from '@/lib/auth/provider';
-import {
-  getProduct,
-  productIdentifiers,
-  searchOfferings,
-  type Client,
-} from '@/lib/discovery/data';
+import { getProduct, searchOfferings, type Client } from '@/lib/discovery/data';
 import { useResource } from '@/lib/discovery/resource';
-import { productCode, validId } from '@/lib/discovery/codes';
+import { validId } from '@/lib/discovery/codes';
 
 export function ProductScreen() {
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -47,12 +42,11 @@ function ProductContent({ client, id }: { client: Client; id: string }) {
   const [page, setPage] = useState(0);
   const load = useCallback(
     async (signal: AbortSignal) => {
-      const [product, identifiers, offerings] = await Promise.all([
+      const [product, offerings] = await Promise.all([
         getProduct(client, id, signal),
-        productIdentifiers(client, id),
         searchOfferings(client, { productId: id, page }, signal),
       ]);
-      return { product, identifiers, offerings };
+      return { product, offerings };
     },
     [client, id, page],
   );
@@ -65,7 +59,7 @@ function ProductContent({ client, id }: { client: Client; id: string }) {
         This product isn’t available. It may no longer be published.
       </AppText>
     );
-  const { product, identifiers, offerings } = resource.data;
+  const { product, offerings } = resource.data;
   return (
     <>
       <View style={styles.section}>
@@ -76,17 +70,6 @@ function ProductContent({ client, id }: { client: Client; id: string }) {
           {product.unit} · {product.category}
         </AppText>
         {!!product.description && <AppText>{product.description}</AppText>}
-        <AppText variant="label">Product identifiers</AppText>
-        {identifiers.length ? (
-          identifiers.map((item) => (
-            <AppText key={item.barcode} selectable>
-              {item.barcode}
-            </AppText>
-          ))
-        ) : (
-          <AppText>No barcode has been provided.</AppText>
-        )}
-        <AppText selectable>{productCode(id)}</AppText>
       </View>
       <View style={styles.section}>
         <AppText accessibilityRole="header" aria-level={2} variant="heading">

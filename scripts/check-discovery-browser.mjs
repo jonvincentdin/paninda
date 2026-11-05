@@ -131,9 +131,12 @@ try {
           body = { message: 'Synthetic outage' };
         } else body = params.get('name')?.includes('missing') ? [] : [shop];
       } else if (table === 'products') body = [product];
-      else if (table === 'shop_products')
+      else if (table === 'shop_products' || table === 'search_offerings')
         body =
-          params.get('products.category') === 'eq.drinks' ? [] : [offering];
+          params.get('products.category') === 'eq.drinks' ||
+          JSON.parse(event.request.postData || '{}').p_category === 'drinks'
+            ? []
+            : [offering];
       else if (table === 'product_identifiers')
         body = [{ product_id: product.id, barcode: '04800000000002' }];
       else if (table === 'saved_stores') {
@@ -186,7 +189,7 @@ try {
     await contains(page, 'Sign in to save this store');
     await capture(page, 'store-guest', width);
     await goto(`/product?id=${product.id}`);
-    await contains(page, '04800000000002');
+    await contains(page, product.name);
     await capture(page, 'product', width);
     await goto('/saved-stores');
     await contains(page, 'Sign in to keep');
@@ -207,17 +210,10 @@ try {
     await click(page, 'Remove store');
     await contains(page, 'No Saved Stores yet');
     await goto('/scan');
-    await contains(page, 'Open code');
-    await fill(
-      page,
-      'Store, product or barcode code',
-      'https://untrusted.invalid/shop?id=' + shop.id,
-    );
-    await click(page, 'Open code');
-    await contains(page, 'External links');
-    await capture(page, 'code-error', width);
-    await fill(page, 'Store, product or barcode code', '4800000000002');
-    await click(page, 'Open code');
+    await contains(page, 'Search products');
+    await fill(page, 'Product title', 'rice jasmine');
+    await capture(page, 'photo-search-title', width);
+    await click(page, 'Search products');
     await contains(page, product.name);
     await goto('/shop?id=invalid');
     await contains(page, 'Browse stores to find it again');
@@ -238,7 +234,7 @@ try {
   }
   writeFileSync(`${output}/report.json`, JSON.stringify(results, null, 2));
   console.log(
-    'PASS: M4 discovery, filtering, save/remove, barcode and recovery at four widths.',
+    'PASS: discovery, filtering, save/remove, search title and recovery at four widths.',
   );
 } finally {
   await browser.close();
