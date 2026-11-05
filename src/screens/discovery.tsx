@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import { View, useWindowDimensions } from 'react-native';
+import { useLocalSearchParams } from 'expo-router';
 import { ActionLink, AppText, Page, styles } from '@/components/ui';
 import {
   Button,
@@ -25,6 +26,9 @@ import { useResource } from '@/lib/discovery/resource';
 
 export function DiscoveryScreen() {
   const { client } = useAuth();
+  const params = useLocalSearchParams<{ q?: string }>();
+  const initialQuery =
+    typeof params.q === 'string' ? params.q.slice(0, 120) : '';
   return (
     <Page
       compact
@@ -32,10 +36,16 @@ export function DiscoveryScreen() {
       description="Explore stores and their products in your neighborhood."
     >
       <ConnectionGate>
-        {client && <DiscoveryResults client={client} />}
+        {client && (
+          <DiscoveryResults
+            key={initialQuery}
+            client={client}
+            initialQuery={initialQuery}
+          />
+        )}
       </ConnectionGate>
       <ActionLink href="/scan" secondary>
-        Scan or enter a code
+        Find a product by photo
       </ActionLink>
       <ActionLink href="/about" secondary>
         What’s in this preview
@@ -43,15 +53,23 @@ export function DiscoveryScreen() {
     </Page>
   );
 }
-function DiscoveryResults({ client }: { client: Client }) {
+function DiscoveryResults({
+  client,
+  initialQuery,
+}: {
+  client: Client;
+  initialQuery: string;
+}) {
   const { width } = useWindowDimensions();
   const [showFilters, setShowFilters] = useState(false);
-  const [mode, setMode] = useState<'shops' | 'products'>('shops');
-  const [query, setQuery] = useState('');
+  const [mode, setMode] = useState<'shops' | 'products'>(
+    initialQuery ? 'products' : 'shops',
+  );
+  const [query, setQuery] = useState(initialQuery);
   const [area, setArea] = useState('');
   const [category, setCategory] = useState('');
   const [available, setAvailable] = useState<'all' | 'available'>('all');
-  const [applied, setApplied] = useState({ query: '', area: '' });
+  const [applied, setApplied] = useState({ query: initialQuery, area: '' });
   const [page, setPage] = useState(0);
   const key = JSON.stringify({ mode, applied, category, available, page });
   const load = useCallback(

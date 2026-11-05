@@ -36,6 +36,8 @@ credentials.json
 supabase/.temp/
 supabase/.branches/
 *.log
+__pycache__/
+*.pyc
 *.tmp
 *.swp
 .DS_Store

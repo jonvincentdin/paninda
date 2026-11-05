@@ -63,22 +63,17 @@ export async function searchOfferings(
   signal?: AbortSignal,
 ) {
   let request = client
-    .from('shop_products')
-    .select(offeringColumns)
-    .eq('is_listed', true)
-    .eq('shops.is_published', true)
-    .is('shops.archived_at', null)
-    .eq('products.is_published', true)
-    .ilike('products.name', `%${literalSearch(filters.query ?? '')}%`)
-    .ilike('shops.area', `%${literalSearch(filters.area ?? '')}%`)
-    .order('product_id')
-    .order('shop_id')
-    .range(filters.page * pageSize, (filters.page + 1) * pageSize);
-  if (filters.category)
-    request = request.eq('products.category', filters.category);
-  if (filters.shopId) request = request.eq('shop_id', filters.shopId);
-  if (filters.productId) request = request.eq('product_id', filters.productId);
-  if (filters.availableOnly) request = request.eq('availability', 'available');
+    .rpc('search_offerings', {
+      p_query: filters.query ?? '',
+      p_area: filters.area ?? '',
+      p_category: filters.category ?? '',
+      p_available: filters.availableOnly ?? false,
+      p_page: filters.page,
+      // SQL accepts null for these optional filters; generated function args omit nullability.
+      p_shop_id: (filters.shopId ?? null) as unknown as string,
+      p_product_id: (filters.productId ?? null) as unknown as string,
+    })
+    .select(offeringColumns);
   if (signal) request = request.abortSignal(signal);
   const { data, error } = await request;
   if (error) throw new Error('Could not load products');

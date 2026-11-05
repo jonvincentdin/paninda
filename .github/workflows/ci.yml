@@ -74,6 +74,7 @@ jobs:
         env:
           EXPO_PUBLIC_SUPABASE_URL: https://auth-preview.invalid
           EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_browser_fixture_only
+          EXPO_PUBLIC_PRODUCT_RECOGNITION_URL: http://127.0.0.1:9411/recognize
           PANINDA_PREVIEW_ROOT: .work/m3-fixture
           PANINDA_PREVIEW_PORT: 4181
           EXPO_NO_DOTENV: 1
@@ -90,6 +91,7 @@ jobs:
           if [ "$ready" != true ]; then cat /tmp/paninda-auth.log; exit 1; fi
           npm run test:auth:fixture
           npm run test:discovery:web
+          npm run test:seller:web
       - name: Preserve browser diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -101,6 +103,7 @@ jobs:
             .work/marketplace-browser/
             .work/m3-browser/
             .work/m4-browser/
+            .work/m5-browser/
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 7

@@ -12,6 +12,13 @@ Use semantic versioning once releases begin. Unreleased changes do not imply dep
 
 ### Added
 
+- M5 inventory-first seller workspaces, shop ownership/team controls, integer stock
+  movements, optimistic revisions, idempotent retries and immutable audit history.
+- Up to eight compressed product reference photos, private Storage/RLS, and a local
+  PaddleClas CPU service indexing every saved photo for similar-name search.
+- Product scanning now searches only. Product creation stays manual; barcode entry
+  and scan-to-prefill UI are superseded. No Qwen/Ollama integration remains.
+
 - M4 published store/product discovery, server-side search/filtering, shop prices,
   owner-isolated Saved Stores, canonical GTIN identifiers and safe code entry.
 - Opt-in native camera adapter with manual web fallback; camera hardware acceptance
@@ -36,6 +43,7 @@ Use semantic versioning once releases begin. Unreleased changes do not imply dep
 
 ### Limitations
 
-- Hosted Supabase, EAS, signing and production hosting are not provisioned.
-- App features and complete branding are future milestones.
+- Hosted Supabase development is provisioned; EAS release builds, signing and public
+  app/recognition hosting are not. Native hardware and real-product accuracy need validation.
+- Reservations, POS, payments and receipts remain future milestones.
 - Private branch rulesets and GitHub's advanced scanning features are unavailable under the verified repository capabilities; manual policies are documented.

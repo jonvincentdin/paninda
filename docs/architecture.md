@@ -32,4 +32,13 @@ Native scanning, permissions, notifications, secure session storage and file sha
 
 ## Decisions
 
+M5 photo search uses a separate Python CPU service backed by PaddleClas PP-ShiTuV2.
+The Expo client submits photos only on an explicit action. The service authenticates
+seller operations, compresses reference images, stores private JPEGs and indexes
+each saved view. Query images are transient. Recognition reads only permitted
+catalog references and returns a title for fuzzy database search. Model output
+never creates products or changes stock. Privileged credentials remain server-only;
+Vercel's static frontend does not run the model. See
+[service setup and boundaries](../services/recognition/README.md).
+
 Read [ADR 0001](decisions/0001-shared-expo-foundation.md) and [ADR 0002](decisions/0002-toolchain-security-compatibility.md). No state-management engine, payment provider, offline synchronization engine or production host has been selected.

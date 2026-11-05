@@ -151,14 +151,19 @@ export function SearchField(
 export function ChoiceGroup<T extends string>({
   label,
   value,
-  options,
+  options: choices,
   onChange,
+  disabled = false,
 }: {
   label: string;
   value: T;
   options: readonly { value: T; label: string; disabled?: boolean }[];
   onChange: (value: T) => void;
+  disabled?: boolean;
 }) {
+  const options = disabled
+    ? choices.map((option) => ({ ...option, disabled: true }))
+    : choices;
   return (
     <View
       accessibilityRole="radiogroup"
