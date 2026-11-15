@@ -50,6 +50,7 @@ export default function SellerWorkspace({
   setTeam,
   history,
   setHistory,
+  onCommand,
 }) {
   const { message, modal } = App.useApp();
   const [storeRevision, setStoreRevision] = useState(0);
@@ -62,7 +63,12 @@ export default function SellerWorkspace({
   const [form] = Form.useForm();
   const [stockForm] = Form.useForm();
   const managedStores = stores.filter(s => s.sellerId === "seller-1");
-  const store = managedStores.find(s => s.id === activeStoreId) || managedStores[0];
+  const store = managedStores.find(s => s.id === activeStoreId) || managedStores[0] || {id: "new", name: "New shop", description: "", area: "", hours: "", lifecycle: "draft", open: false, color: "#e5eddf"};
+  const execute = async (action, payload, shopId = store.id) => {
+    if (!onCommand) return null;
+    try {return await onCommand(action, payload, shopId === "new" ? null : shopId);}
+    catch (problem) {message.error(problem.message || "The change could not be saved."); return false;}
+  };
   const archived = store.lifecycle === "archived";
   const editable = role !== "Staff" && !archived;
   const mine = products.filter(
@@ -87,9 +93,28 @@ export default function SellerWorkspace({
     stockForm.resetFields();
     setStock(p);
   };
-  const saveProduct = (v, timestamp) => {
+  const saveProduct = async (v, timestamp) => {
     if (!editable) return;
     const existing = editing?.id;
+    if (onCommand) {
+      const productId = editing?.productId || editing?.catalogId;
+      if (existing) {
+        const updated = await execute("update_product", {product_id: productId, name: v.name, description: v.description || "", category: v.category.toLowerCase(), unit: v.unit, is_published: true, revision: editing.productRevision});
+        if (updated === false) return;
+        const listing = await execute("update_listing", {product_id: productId, price_centavos: Math.round(v.price * 100), is_listed: Boolean(v.listed), availability: editing.availability || "available", revision: editing.revision});
+        if (listing === false) return;
+      } else {
+        const created = await execute("create_product", {name: v.name, description: v.description || "", category: v.category.toLowerCase(), unit: v.unit, is_published: true, price_centavos: Math.round(v.price * 100)});
+        if (created === false) return;
+        const listing = await execute("update_listing", {product_id: created.product_id, price_centavos: Math.round(v.price * 100), is_listed: Boolean(v.listed), availability: v.stock > 0 ? "available" : "unknown", revision: 0});
+        if (listing === false) return;
+        if (v.stock > 0) await execute("adjust_stock", {product_id: created.product_id, delta: v.stock, reason: "Opening count"});
+      }
+      setEditing(null);
+      if (activeSection === "catalog-editor") onSectionChange("inventory");
+      message.success(existing ? "Product updated." : "Product added.");
+      return;
+    }
     const product = {
       ...(editing || {}),
       ...v,
@@ -188,7 +213,7 @@ export default function SellerWorkspace({
                 checked={v}
                 disabled={!editable}
                 onChange={(checked) =>
-                  setProducts((prev) =>
+                  onCommand ? execute("update_listing", {product_id: p.productId || p.catalogId, price_centavos: Math.round(p.price * 100), is_listed: checked, availability: p.availability || "available", revision: p.revision}) : setProducts((prev) =>
                     prev.map((x) =>
                       x.id === p.id ? { ...x, listed: checked } : x,
                     ),
@@ -229,8 +254,25 @@ export default function SellerWorkspace({
       </p>
     </>
   );
-  const saveStore = values => {
+  const saveStore = async values => {
     const creating = activeSection === "add-store";
+    if (onCommand) {
+      let id = store.id;
+      if (creating) {
+        const created = await execute("create_shop", {name: values.name}, null);
+        if (created === false) return;
+        id = created.shop_id;
+        const updated = await execute("update_shop", {name: values.name, description: values.description, area: values.area, business_hours: values.hours, is_published: false, revision: 0}, id);
+        if (updated === false) return;
+        onStoreChange(id);
+      } else {
+        const updated = await execute("update_shop", {name: values.name, description: values.description, area: values.area, business_hours: values.hours, is_published: store.lifecycle === "published", revision: store.revision}, id);
+        if (updated === false) return;
+      }
+      setStoreRevision(prev => prev + 1); onSectionChange("details");
+      message.success(creating ? "Draft shop created. Publish it when you are ready." : "Store details updated.");
+      return;
+    }
     const id = creating ? crypto.randomUUID() : store.id;
     const initials = values.name.split(/\s+/).map(word => word[0]).join("").slice(0, 2).toUpperCase();
     if (creating) {
@@ -278,7 +320,7 @@ export default function SellerWorkspace({
                 Account ID: {m.accountId || "Unavailable"}
               </small>
             </div>
-            {role === "Owner" && !archived && m.id !== "u1" ? (
+            {role === "Owner" && !archived && (m.storeRoles?.[store.id] || m.role) !== "Owner" ? (
               <Select
                 aria-label={`Role for ${m.name}`}
                 value={m.storeRoles?.[store.id] || m.role}
@@ -287,7 +329,7 @@ export default function SellerWorkspace({
                   label: value,
                 }))}
                 onChange={(value) =>
-                  setTeam((prev) =>
+                  onCommand ? execute("set_member", {user_id: m.accountId || m.id, role: value.toLowerCase()}) : setTeam((prev) =>
                     prev.map((x) =>
                       x.id === m.id ? { ...x, storeRoles: {...x.storeRoles, [store.id]: value} } : x,
                     ),
@@ -297,7 +339,7 @@ export default function SellerWorkspace({
             ) : (
               <Tag>{m.storeRoles?.[store.id] || m.role}</Tag>
             )}
-            {role === "Owner" && !archived && m.id !== "u1" && (
+            {role === "Owner" && !archived && (m.storeRoles?.[store.id] || m.role) !== "Owner" && (
               <Button
                 type="text"
                 danger
@@ -308,8 +350,7 @@ export default function SellerWorkspace({
                       "This removes the member from the current store only. Their other store memberships stay active.",
                     okText: "Remove member",
                     okType: "danger",
-                    onOk: () =>
-                      setTeam((prev) => prev.map(x => x.id === m.id ? {...x, storeIds: x.storeIds.filter(id => id !== store.id)} : x).filter(x => x.storeIds.length)),
+                    onOk: () => onCommand ? execute("remove_member", {user_id: m.accountId || m.id}) : setTeam((prev) => prev.map(x => x.id === m.id ? {...x, storeIds: x.storeIds.filter(id => id !== store.id)} : x).filter(x => x.storeIds.length)),
                   })
                 }
               >
@@ -520,7 +561,7 @@ export default function SellerWorkspace({
           name="pn-stock"
           form={stockForm}
           layout="vertical"
-          onFinish={(v) => {
+          onFinish={async (v) => {
             const quantity = stock.stock + v.delta;
             if (quantity < heldQuantity(reservations, stock.id) || quantity > 1000000000) {
               stockForm.setFields([
@@ -531,6 +572,13 @@ export default function SellerWorkspace({
                   ],
                 },
               ]);
+              return;
+            }
+            if (onCommand) {
+              const result = await execute("adjust_stock", {product_id: stock.productId || stock.catalogId, delta: v.delta, reason: v.reason});
+              if (result === false) return;
+              setStock(null);
+              message.success("Stock updated and movement recorded.");
               return;
             }
             setProducts((prev) =>
@@ -599,7 +647,7 @@ export default function SellerWorkspace({
         footer={null}
         destroyOnHidden
       >
-        <TeamMemberForm key={store.id} team={team} storeId={store.id} onAdd={members => {setTeam(members); setAddingMember(false); message.success("Team member added to this store.");}}/>
+        <TeamMemberForm key={store.id} team={team} storeId={store.id} onAdd={members => {setTeam(members); setAddingMember(false); message.success("Team member added to this store.");}} onAddAccount={onCommand ? async values=>{const result=await execute("set_member",{user_id:values.accountId.trim(),role:values.role.toLowerCase()});if(result!==false){setAddingMember(false);message.success("Team member added to this store.")}} : null}/>
       </Modal>
     </div>
   );

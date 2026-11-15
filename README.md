@@ -8,10 +8,10 @@ Paninda is a browser marketplace for neighborhood stores. The active application
 | --- | --- | --- |
 | W0 web foundation | Complete | React/Vite application and responsive frontend |
 | W1 backend | Complete | Supabase M3-M5 schema, generated types, browser service layer, hosted Auth URLs and backend tests |
-| W1 frontend integration | Pending | Existing screens still need to consume the live service layer instead of local fixtures |
+| W1 frontend integration | Complete | Auth, discovery, Saved Stores, seller reads/commands and title-only scanning consume the Supabase service layer |
 | M6 reservations | Not started | Presentation only; no reservation backend has been added |
 
-See [W1 backend status](docs/W1_BACKEND_STATUS.md) for the verified boundary.
+See [W1 frontend status](docs/W1_FRONTEND_STATUS.md) and [W1 backend status](docs/W1_BACKEND_STATUS.md) for the verified boundaries.
 
 ## Setup
 
@@ -44,6 +44,8 @@ npm.cmd run backend:check
 ```
 
 This runs ESLint, browser-backend contract tests, PostgreSQL RLS/integrity tests and the production Vite build. `npm.cmd run db:dry-run` and `npm.cmd run db:lint` add live Supabase CLI verification.
+
+When the public Supabase variables are present, the visible M3-M5 screens use hosted data. Without them, the application deliberately keeps the original local UI preview so frontend review remains possible; the preview is not presented as persisted data.
 
 ## Product photo search
 

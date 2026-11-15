@@ -1,5 +1,6 @@
-import { Button, Form, Input, Segmented } from "antd";
+import { Alert, Button, Form, Input, Segmented } from "antd";
 import { ArrowRightOutlined } from "@ant-design/icons";
+import {useState} from "react";
 import AuthLayout from "./AuthLayout.jsx";
 export default function SignupPage({
   role,
@@ -7,6 +8,14 @@ export default function SignupPage({
   onNavigate,
   onSubmit,
 }) {
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+  const submit = async values => {
+    setSubmitting(true); setError("");
+    try { await onSubmit(values); }
+    catch (problem) { setError(problem.message || "Account creation failed. Try again."); }
+    finally { setSubmitting(false); }
+  };
   return (
     <AuthLayout
       title="Create your account."
@@ -30,8 +39,9 @@ export default function SignupPage({
         layout="vertical"
         requiredMark={false}
         size="large"
-        onFinish={onSubmit}
+        onFinish={submit}
       >
+        {error && <Alert type="error" showIcon title="Could not create account" description={error} />}
         <Form.Item
           name="name"
           label="Full name"
@@ -89,8 +99,9 @@ export default function SignupPage({
           htmlType="submit"
           icon={<ArrowRightOutlined />}
           iconPlacement="end"
+          loading={submitting}
         >
-          Create account
+          {submitting ? "Creating account…" : "Create account"}
         </Button>
       </Form>
       <p className="pn-auth-route-link">

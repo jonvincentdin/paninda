@@ -12,19 +12,22 @@ export function PageHead({title, description, actions}) {
   return <div className="pn-section-heading pn-completion-heading"><div><h1>{title}</h1>{description && <p>{description}</p>}</div>{actions && <Space wrap>{actions}</Space>}</div>;
 }
 
-export function AuthExtras({page, navigate, completion, update, pendingProfile}) {
+export function AuthExtras({page, navigate, completion, pendingProfile, onUpdatePassword}) {
   const [passwordSaved, setPasswordSaved] = useState(false);
+  const [passwordError, setPasswordError] = useState("");
+  const [passwordLoading, setPasswordLoading] = useState(false);
   if (page === "check-email") {
     return <AuthLayout title="Check your email" description="Use the confirmation link to finish creating your account." onNavigate={navigate}>
       <Result status="info" title="Confirmation sent" subTitle={`We sent instructions to ${pendingProfile?.email || "your email address"}.`}/>
-      <Space wrap><Button type="primary" onClick={() => navigate("login")}>Back to sign in</Button><Button onClick={() => update({confirmState: "pending"})}>Send another link</Button></Space>
+      <Button type="primary" onClick={() => navigate("login")}>Back to sign in</Button>
     </AuthLayout>;
   }
   if (page === "set-password") return <AuthLayout title="Set a new password." description="Choose a secure password for your account." onNavigate={navigate}>
-    {passwordSaved ? <Result status="success" title="Password updated" extra={<Button type="primary" onClick={() => navigate("login")}>Back to sign in</Button>}/> : completion.resetState === "expired" || completion.resetState === "invalid" ? <Result status="warning" title={completion.resetState === "expired" ? "Recovery link expired" : "Recovery link is invalid"} extra={<Button onClick={() => navigate("forgot-password")}>Request another link</Button>}/> : <Form layout="vertical" onFinish={() => setPasswordSaved(true)}>
+    {passwordSaved ? <Result status="success" title="Password updated" extra={<Button type="primary" onClick={() => navigate("login")}>Back to sign in</Button>}/> : completion.resetState === "expired" || completion.resetState === "invalid" ? <Result status="warning" title={completion.resetState === "expired" ? "Recovery link expired" : "Recovery link is invalid"} extra={<Button onClick={() => navigate("forgot-password")}>Request another link</Button>}/> : <Form layout="vertical" onFinish={async values=>{setPasswordLoading(true);setPasswordError("");try{await onUpdatePassword(values.password);setPasswordSaved(true)}catch(problem){setPasswordError(problem.message||"Password update failed.")}finally{setPasswordLoading(false)}}}>
+      {passwordError&&<Alert type="error" showIcon title="Could not update password" description={passwordError}/>}
       <Form.Item name="password" label="New password" rules={[{required:true,message:"Enter a new password."},{min:8,message:"Use at least 8 characters."}]}><Input.Password autoComplete="new-password"/></Form.Item>
       <Form.Item name="confirm" label="Confirm new password" dependencies={["password"]} rules={[{required:true,message:"Confirm your password."},({getFieldValue})=>({validator:(_,value)=>value===getFieldValue("password")?Promise.resolve():Promise.reject(new Error("Your passwords must match."))})]}><Input.Password autoComplete="new-password"/></Form.Item>
-      <Button type="primary" htmlType="submit" block>Save new password</Button>
+      <Button type="primary" htmlType="submit" block loading={passwordLoading}>{passwordLoading?"Saving password…":"Save new password"}</Button>
     </Form>}
   </AuthLayout>;
   return <AuthLayout title="Your session has expired." description="Sign in again to continue where you left off." onNavigate={navigate}>

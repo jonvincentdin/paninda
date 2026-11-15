@@ -4,7 +4,7 @@ Updated: 2026-11-15 (Asia/Singapore)
 
 ## Result
 
-The W1 backend portion is complete. The React/Vite application now has the version-controlled Supabase M3-M5 backend and a browser service layer. W1 frontend integration remains pending because the visible prototype screens still use local fixtures.
+The W1 backend portion is complete. The React/Vite application has the version-controlled Supabase M3-M5 backend and browser service layer. The follow-on W1 frontend integration is also complete; see `W1_FRONTEND_STATUS.md` for the visible runtime boundary.
 
 | Backend area | Status | Current contract |
 | --- | --- | --- |
@@ -47,8 +47,8 @@ The Supabase policy tests cover anonymous denial, profile isolation, published d
 
 `npm audit --audit-level=high` passes with no high or critical findings. Two low and four moderate transitive findings remain; the offered full fix includes breaking dependency changes.
 
-## Remaining W1 work
+## Remaining release work
 
-The UI still needs to replace its local authentication, discovery, shop, inventory and scanning state with the modules in `src/lib/supabase`. That is the W1 frontend integration phase, not additional backend schema work.
+No M3-M5 browser integration work remains in W1. Production deployment, live model/runtime hosting and measured recognition accuracy remain release work rather than schema or frontend integration work.
 
 The PaddleClas runtime, official model archives and public recognition hosting remain external operational assets. The service source and authorization boundary are present, but this branch does not claim public hosting or measured real-product accuracy.

@@ -1,13 +1,14 @@
 import { Button, Form, Input, Select } from "antd";
 import { accountIdKey, addStoreMember } from "../team.js";
 
-export default function TeamMemberForm({team, storeId, onAdd}) {
+export default function TeamMemberForm({team, storeId, onAdd, onAddAccount}) {
   const [form] = Form.useForm();
   const accountId = Form.useWatch("accountId", form);
   const account = accountId
     ? team.find((member) => accountIdKey(member.accountId) === accountIdKey(accountId))
     : null;
-  return <Form name="pn-team" className="pn-team-member-form" form={form} layout="vertical" onFinish={values => {
+  return <Form name="pn-team" className="pn-team-member-form" form={form} layout="vertical" onFinish={async values => {
+    if (onAddAccount) {await onAddAccount(values); return;}
     const result = addStoreMember(team, storeId, values);
     if (result.error) form.setFields([{name: result.field, errors: [result.error]}]);
     else onAdd(result.team);

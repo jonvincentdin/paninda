@@ -1,4 +1,4 @@
-import { Button, Form, Input, Segmented } from "antd";
+import { Alert, Button, Form, Input, Segmented } from "antd";
 import { ArrowRightOutlined } from "@ant-design/icons";
 import { useState } from "react";
 import AuthLayout from "./AuthLayout.jsx";
@@ -9,12 +9,17 @@ export default function LoginPage({
   onSubmit,
 }) {
   const [submitting, setSubmitting] = useState(false);
-  const submit = (values) => {
+  const [error, setError] = useState("");
+  const submit = async (values) => {
     setSubmitting(true);
-    window.setTimeout(() => {
+    setError("");
+    try {
+      await onSubmit(values);
+    } catch (problem) {
+      setError(problem.message || "Sign in failed. Check your details and try again.");
+    } finally {
       setSubmitting(false);
-      onSubmit({ ...values, name: role === "seller" ? "Jamie Cruz" : "Alex Reyes" });
-    }, 250);
+    }
   };
   return (
     <AuthLayout
@@ -41,6 +46,7 @@ export default function LoginPage({
         size="large"
         onFinish={submit}
       >
+        {error && <Alert type="error" showIcon title="Could not sign in" description={error} />}
         <Form.Item
           name="email"
           label="Email address"
