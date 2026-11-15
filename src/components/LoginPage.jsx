@@ -28,9 +28,9 @@ export default function LoginPage({
       onNavigate={onNavigate}
     >
       <div className="pn-auth-role">
-        <span>Sign in as</span>
+        <span>Account type</span>
         <Segmented
-          aria-label="Account view"
+          aria-label="Account type"
           value={role}
           onChange={onRoleChange}
           options={[
@@ -39,6 +39,7 @@ export default function LoginPage({
           ]}
         />
       </div>
+      <p className="pn-auth-role-note">Choose the account type registered to this email. Customer and Seller accounts are separate.</p>
       <Form
         name="pn-login"
         layout="vertical"
@@ -62,12 +63,12 @@ export default function LoginPage({
           label="Password"
           rules={[
             { required: true, message: "Enter your password." },
-            { min: 8, message: "Use at least 8 characters." },
+            { min: 12, message: "Use at least 12 characters." },
           ]}
         >
           <Input.Password
             autoComplete="current-password"
-            placeholder="At least 8 characters"
+            placeholder="At least 12 characters"
           />
         </Form.Item>
         <div className="pn-auth-recovery">

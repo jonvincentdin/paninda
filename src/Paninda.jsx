@@ -62,14 +62,14 @@ import "./Paninda.css";
 import "./Completion.css";
 const authPages = ["login", "signup", "forgot-password", "check-email", "set-password", "session"];
 const customerPages = ["home", "browse", "stores", "saved", "account", "reservations", "reservation-detail", "checkout", "reservation-submitted", "reservation-proposal", "reservation-partial", "payment-proof", "purchases", "notification-settings", "settings", "about", "messages", "drafts", "conflict", "code-entry", "photo-search", "access-denied", "not-found"];
-const sellerSections = ["home", "inventory", "catalog-editor", "details", "add-store", "team", "history", "reservations", "payments", "movement", "stock-adjustment", "cross-shop-transfer", "store-qr", "shops", "shop-lifecycle", "attach-product", "ownership", "pos", "pos-review", "pos-result", "sales", "reservation-review", "payment-review", "notification-settings", "messages", "drafts", "conflict"];
+const sellerSections = ["home", "inventory", "catalog-editor", "details", "add-store", "team", "history", "reservations", "payments", "movement", "stock-adjustment", "cross-shop-transfer", "store-qr", "shops", "shop-lifecycle", "attach-product", "ownership", "pos", "pos-review", "pos-result", "sales", "reservation-review", "payment-review", "notification-settings", "settings", "messages", "drafts", "conflict"];
 const storeIdFromHash = () => {
   const match = location.hash.match(/^#\/stores\/([^/?#]+)/);
   if (!match) return null;
   try {return decodeURIComponent(match[1]);} catch {return null;}
 };
 const route = () => {
-  let path = location.hash.replace("#/", "");
+  let path = location.hash.replace("#/", "").split("?")[0];
   path =
     { "sign-in": "login", "sign-up": "signup", forgot: "forgot-password" }[
       path
@@ -126,12 +126,13 @@ function PanindaApp() {
   const [localUser, setUser] = useState(null);
   const saved = backend.enabled ? backend.saved : localSaved;
   const user = backend.enabled ? backend.user : localUser;
+  const customerUser = backend.enabled ? (user?.accountRole === "customer" ? user : null) : user;
   const previewCustomer = completion.persona === "Signed out" ? null : {
     name: "Alex Reyes",
     email: "alex@paninda.ph",
     accountId: "11111111-1111-4111-8111-111111111111",
   };
-  const effectiveUser = user || (!backend.enabled ? previewCustomer : null);
+  const effectiveUser = customerUser || (!backend.enabled ? previewCustomer : null);
   const page = routePage === "account" && !effectiveUser ? "login" : routePage;
   const [authRole, setAuthRole] = useState("customer");
   const [localSellerUser, setSellerUser] = useState({
@@ -164,13 +165,18 @@ function PanindaApp() {
   }, []);
   const navigate = useCallback(
     (next, options = {}) => {
-      if (next === "account" && !user) {
+      if (next === "account" && !customerUser) {
         next = "login";
         setAuthRole("customer");
       }
-      if (next.startsWith("seller/") && backend.enabled && !user) {
-        next = "login";
-        setAuthRole("seller");
+      if (next.startsWith("seller/") && backend.enabled && !options.authenticated) {
+        if (!user) {
+          next = "login";
+          setAuthRole("seller");
+        } else if (user.accountRole !== "seller") {
+          next = "access-denied";
+          message.error("This is a Customer account. Use a separate Seller account to open the seller workspace.");
+        }
       }
       if (next === "browse" && !options.keepQuery) setDiscoveryQuery("");
       setReservationToOpen(null);
@@ -182,13 +188,13 @@ function PanindaApp() {
       else location.hash = `/${next}`;
       window.scrollTo({ top: 0, behavior: "instant" });
     },
-    [backend.enabled, user, setAuthRole, setStoreId, setProductId, setScanOpen, setReservationToOpen, setDiscoveryQuery],
+    [backend.enabled, customerUser, message, user, setAuthRole, setStoreId, setProductId, setScanOpen, setReservationToOpen, setDiscoveryQuery],
   );
   const continueFromSplash = useCallback(() => navigate("login"), [navigate]);
   useEffect(() => {
-    if (routePage === "account" && !user)
+    if (routePage === "account" && !customerUser)
       window.history.replaceState(null, "", "#/login");
-  }, [backend.enabled, routePage, user]);
+  }, [backend.enabled, customerUser, routePage]);
   useEffect(() => {
     document.title =
       ({
@@ -210,7 +216,7 @@ function PanindaApp() {
     window.scrollTo({ top: 0, behavior: "instant" });
   };
   const toggleSave = async (id) => {
-    if (!user) {
+    if (!customerUser) {
       setPendingSave(id);
       setAuthRole("customer");
       navigate("login");
@@ -225,14 +231,14 @@ function PanindaApp() {
   const completeAuth = async (values) => {
     if (backend.enabled) {
       const displayName = pendingProfile?.email?.toLowerCase() === values.email.trim().toLowerCase() ? pendingProfile.name : undefined;
-      await backend.login(values, {pendingStoreId: pendingSave, displayName});
+      await backend.login({...values, role: authRole}, {pendingStoreId: authRole === "customer" ? pendingSave : null, displayName});
       setPendingSave(null);
       navigate(authRole === "seller" ? "seller/home" : pendingSave ? "saved" : pendingCheckout ? "checkout" : "home");
       setPendingCheckout(false);
       message.success(authRole === "seller" ? "Welcome back. Your seller workspace is ready." : "Welcome back to Paninda.");
       return;
     }
-    const profile = { name: pendingProfile?.email?.toLowerCase() === values.email.trim().toLowerCase() ? pendingProfile.name : values.name?.trim() || (authRole === "seller" ? "Jamie Cruz" : "Alex Reyes"), email: values.email.trim() };
+    const profile = { name: pendingProfile?.email?.toLowerCase() === values.email.trim().toLowerCase() ? pendingProfile.name : values.name?.trim() || (authRole === "seller" ? "Jamie Cruz" : "Alex Reyes"), email: values.email.trim(), accountRole: authRole };
     if (authRole === "seller") {
       setSellerUser(profile);
       setTeam((prev) =>
@@ -314,10 +320,10 @@ function PanindaApp() {
   const signInToReserve = () => {setPendingCheckout(true); setAuthRole("customer"); navigate("login");};
   const submitReservation = (values) => {
     if (completion.connection !== "online") {message.error("Return online before submitting a reservation."); return;}
-    if (!user) {signInToReserve(); return;}
+    if (!effectiveUser) {signInToReserve(); return;}
     const store = stores.find(s => s.id === cart.storeId);
     if (values.method === "qr" && (!paymentQR?.url || store?.sellerId !== "seller-1")) {message.error("This seller has not provided a QR image. Choose cash."); return;}
-    const result = createReservation(commerce, {...values, ...cart, customer: user}, stores);
+    const result = createReservation(commerce, {...values, ...cart, customer: effectiveUser}, stores);
     if (commit(result)) {setCart({storeId: null, items: []}); navigate("reservation-submitted"); message.success("Reservation request recorded in this session.");}
   };
   const reservationAction = (id, action) => {
@@ -340,7 +346,7 @@ function PanindaApp() {
   const submitProof = (id, proof) => {
     const reservation = reservations.find(r => r.id === id);
     if (!stores.some(s => s.id === reservation?.storeId && s.sellerId === "seller-1") || !paymentQR?.url) {message.error("The seller needs to provide a payment QR before you pay."); return;}
-    if (commit(submitPaymentProof(commerce, id, proof, user?.email))) message.success("Payment proof submitted for seller review.");
+    if (commit(submitPaymentProof(commerce, id, proof, effectiveUser?.email))) message.success("Payment proof submitted for seller review.");
   };
   const openReservation = (id, seller = false) => {navigate(seller ? "seller/reservations" : "reservations"); setReservationToOpen(id);};
   const chatActor = {role: isSeller ? "seller" : "customer", email: isSeller ? sellerUser.email : effectiveUser?.email, name: isSeller ? sellerUser.name : effectiveUser?.name, storeId: activeStoreId, managedStoreIds: stores.filter(s => s.sellerId === "seller-1").map(s => s.id)};
@@ -386,7 +392,17 @@ function PanindaApp() {
             role={authRole}
             onRoleChange={setAuthRole}
             onNavigate={navigate}
-            onSubmit={async values => {if(backend.enabled)await backend.register(values);setPendingProfile({name:values.name,email:values.email,role:authRole});updateCompletion({confirmState:"pending"});navigate("check-email");}}
+            onSubmit={async values => {
+              const result = backend.enabled ? await backend.register({...values, role: authRole}) : null;
+              setPendingProfile({name:values.name,email:values.email,role:authRole});
+              if (result?.session) {
+                navigate(authRole === "seller" ? "seller/home" : "home", {authenticated: true});
+                message.success("Account created. You can verify your email later in Settings.");
+                return;
+              }
+              updateCompletion({confirmState:"pending"});
+              navigate("check-email");
+            }}
           />
         ) : page === "forgot-password" ? (
           <ForgotPasswordPage onNavigate={navigate} onSubmit={backend.enabled ? backend.recover : async()=>{}} />
@@ -398,7 +414,7 @@ function PanindaApp() {
             onSubmit={completeAuth}
           />
         )
-      ) : isSeller && (backend.enabled ? !user : ["Customer", "Signed out"].includes(completion.persona)) ? (
+      ) : isSeller && (backend.enabled ? !user || user.accountRole !== "seller" : ["Customer", "Signed out"].includes(completion.persona)) ? (
         <main className="pn-access-page" id="pn-main" tabIndex={-1}>
           <CompletionPages page="access-denied" navigate={navigate} completion={completion} update={updateCompletion} products={customerProducts} stores={publicStores} cart={cart} onReserve={reserveProduct} user={user} seller={false} threads={[]} onSendMessage={sendChat} onPreviewShopChange={changeActiveStore}/>
         </main>
@@ -413,7 +429,7 @@ function PanindaApp() {
           onReadNotification={readNotification}
           onReadAllNotifications={() => readAllNotifications("seller")}
         >
-          {backend.enabled && !backend.loading && !backend.sellerStores.length && sellerSection !== "add-store" ? <SellerCompletionPages page="seller/shops" navigate={navigate} completion={completion} update={updateCompletion} stores={stores} setStores={setStores} products={products} setProducts={setProducts} team={team} setTeam={setTeam} activeStoreId={activeStoreId} onStoreChange={changeActiveStore} role={sellerRole} onCommand={sellerCommand}/> : ["shops", "shop-lifecycle", "attach-product", "ownership", "payments"].includes(sellerSection) || /^(listing|identifiers|photos)\//.test(page.slice(7)) ? <SellerCompletionPages page={page} navigate={navigate} completion={completion} update={updateCompletion} stores={stores} setStores={setStores} products={products} setProducts={setProducts} team={team} setTeam={setTeam} activeStoreId={activeStoreId} onStoreChange={changeActiveStore} role={sellerRole} onCommand={backend.enabled ? sellerCommand : null}/> : ["pos", "pos-review", "pos-result", "sales", "payment-review"].includes(sellerSection) ? <SalesPages page={page} navigate={navigate} completion={completion} update={updateCompletion} products={products} stores={stores} activeStoreId={activeStoreId}/> : sellerSection === "reservation-review" ? <ReservationScenarioPages page={page} navigate={navigate} completion={completion} update={updateCompletion}/> : ["notifications", "notification-settings", "messages", "drafts", "conflict", "preview"].includes(sellerSection) ? <CompletionPages page={page} navigate={navigate} completion={completion} update={updateCompletion} products={products} stores={stores} cart={cart} onReserve={reserveProduct} user={user} seller threads={visibleThreads(conversations,chatActor)} onSendMessage={sendChat} onPreviewShopChange={changeActiveStore}/> : <SellerWorkspace
+          {backend.enabled && !backend.loading && !backend.sellerStores.length && sellerSection !== "add-store" && sellerSection !== "settings" ? <SellerCompletionPages page="seller/shops" navigate={navigate} completion={completion} update={updateCompletion} stores={stores} setStores={setStores} products={products} setProducts={setProducts} team={team} setTeam={setTeam} activeStoreId={activeStoreId} onStoreChange={changeActiveStore} role={sellerRole} onCommand={sellerCommand}/> : ["shops", "shop-lifecycle", "attach-product", "ownership", "payments"].includes(sellerSection) || /^(listing|identifiers|photos)\//.test(page.slice(7)) ? <SellerCompletionPages page={page} navigate={navigate} completion={completion} update={updateCompletion} stores={stores} setStores={setStores} products={products} setProducts={setProducts} team={team} setTeam={setTeam} activeStoreId={activeStoreId} onStoreChange={changeActiveStore} role={sellerRole} onCommand={backend.enabled ? sellerCommand : null}/> : ["pos", "pos-review", "pos-result", "sales", "payment-review"].includes(sellerSection) ? <SalesPages page={page} navigate={navigate} completion={completion} update={updateCompletion} products={products} stores={stores} activeStoreId={activeStoreId}/> : sellerSection === "reservation-review" ? <ReservationScenarioPages page={page} navigate={navigate} completion={completion} update={updateCompletion}/> : ["notifications", "notification-settings", "settings", "messages", "drafts", "conflict", "preview"].includes(sellerSection) ? <CompletionPages page={page} navigate={navigate} completion={completion} update={updateCompletion} products={products} stores={stores} cart={cart} onReserve={reserveProduct} user={user} seller threads={visibleThreads(conversations,chatActor)} onSendMessage={sendChat} onPreviewShopChange={changeActiveStore} emailVerification={backend.emailVerification} onRequestEmailVerification={backend.enabled ? backend.requestVerification : null}/> : <SellerWorkspace
             initialReservationId={reservationToOpen}
             onOpenReservation={id => openReservation(id, true)}
             activeStoreId={activeStoreId}
@@ -463,14 +479,14 @@ function PanindaApp() {
           : page === "purchases" || page.startsWith("receipt/") ? <SalesPages page={page} navigate={navigate} completion={completion} update={updateCompletion} products={products} stores={stores} activeStoreId={activeStoreId}/>
            : page === "code-entry" ? <CodeEntry stores={stores} products={products} navigate={navigate}/>
            : page === "photo-search" ? <PhotoSearchPreview products={customerProducts} navigate={navigate}/>
-           : ["notifications", "notification-settings", "settings", "about", "messages", "drafts", "conflict", "preview", "workflow-guide", "access-denied", "not-found", "payment-proof"].includes(page) || page.startsWith("product/") ? <CompletionPages page={page} navigate={navigate} completion={completion} update={updateCompletion} products={customerProducts} stores={publicStores} cart={cart} onReserve={reserveProduct} user={effectiveUser} seller={false} threads={visibleThreads(conversations,chatActor)} onSendMessage={sendChat} paymentQR={paymentQR} onPreviewShopChange={changeActiveStore}/>
+          : ["notifications", "notification-settings", "settings", "about", "messages", "drafts", "conflict", "preview", "workflow-guide", "access-denied", "not-found", "payment-proof"].includes(page) || page.startsWith("product/") ? <CompletionPages page={page} navigate={navigate} completion={completion} update={updateCompletion} products={customerProducts} stores={publicStores} cart={cart} onReserve={reserveProduct} user={effectiveUser} seller={false} threads={visibleThreads(conversations,chatActor)} onSendMessage={sendChat} paymentQR={paymentQR} onPreviewShopChange={changeActiveStore} emailVerification={backend.emailVerification} onRequestEmailVerification={backend.enabled ? backend.requestVerification : null}/>
           : storeId && !selectedStore ? <div className="pn-store-unavailable"><Empty description="This store is not available here yet."/><Button type="primary" onClick={() => navigate("stores")}>Explore stores</Button></div>
           : selectedStore ? (
             <StoreDetails
               store={selectedStore}
-              reviews={reviews.filter(r => r.storeId === selectedStore.id)} user={user}
-              onReview={values => {const result = saveReview(reviews, selectedStore.id, user, values); if (result.error) {message.error(result.error); return false;} setReviews(result.reviews); message.success("Your review has been saved."); return true;}}
-              onLikeReview={id => setReviews(prev => toggleReviewLike(prev, id, user?.email))}
+              reviews={reviews.filter(r => r.storeId === selectedStore.id)} user={effectiveUser}
+              onReview={values => {const result = saveReview(reviews, selectedStore.id, effectiveUser, values); if (result.error) {message.error(result.error); return false;} setReviews(result.reviews); message.success("Your review has been saved."); return true;}}
+              onLikeReview={id => setReviews(prev => toggleReviewLike(prev, id, effectiveUser?.email))}
               onReviewSignIn={() => {setAuthRole("customer"); navigate("login");}}
               products={customerProducts}
               saved={saved.includes(selectedStore.id)}

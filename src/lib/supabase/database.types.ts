@@ -249,20 +249,26 @@ export type Database = {
       }
       profiles: {
         Row: {
+          account_role: string
           created_at: string
           display_name: string
+          email_verified_at: string | null
           id: string
           updated_at: string
         }
         Insert: {
+          account_role?: string
           created_at?: string
           display_name?: string
+          email_verified_at?: string | null
           id: string
           updated_at?: string
         }
         Update: {
+          account_role?: string
           created_at?: string
           display_name?: string
+          email_verified_at?: string | null
           id?: string
           updated_at?: string
         }
@@ -527,6 +533,7 @@ export type Database = {
         }
         Returns: string
       }
+      confirm_own_email_access: { Args: never; Returns: string }
       product_name_score: {
         Args: { p_name: string; p_query: string }
         Returns: number

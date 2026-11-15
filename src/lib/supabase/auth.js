@@ -8,22 +8,46 @@ const result = ({ data, error }, message) => {
   return data;
 };
 
-export async function signUp(client, { email, password }) {
-  return result(
-    await client.auth.signUp({
-      email: email.trim(),
-      password,
-      options: { emailRedirectTo: appUrl("login") },
-    }),
-    "Account creation failed.",
-  );
+const accountRole = value => value === "customer" || value === "seller" ? value : null;
+
+export async function signUp(client, { email, password, role }) {
+  const selectedRole = accountRole(role);
+  if (!selectedRole) throw new Error("Choose Customer or Seller before creating your account.");
+  const response = await client.auth.signUp({
+    email: email.trim(),
+    password,
+    options: {
+      data: {account_role: selectedRole},
+      emailRedirectTo: appUrl("login"),
+    },
+  });
+  if (response.error) {
+    const duplicate = /already|registered|exists/i.test(response.error.message || "");
+    throw new Error(duplicate
+      ? "An account already uses this email. Sign in with its registered account type, or use a different email."
+      : "Account creation failed.", {cause: response.error});
+  }
+  return response.data;
 }
 
-export async function signIn(client, { email, password }) {
-  return result(
+export async function signIn(client, { email, password, role }) {
+  const selectedRole = accountRole(role);
+  if (!selectedRole) throw new Error("Choose Customer or Seller before signing in.");
+  const data = result(
     await client.auth.signInWithPassword({ email: email.trim(), password }),
     "Sign in failed.",
   );
+  try {
+    const profile = await loadProfile(client, data.user.id);
+    if (profile.account_role !== selectedRole) {
+      const registered = profile.account_role === "seller" ? "Seller" : "Customer";
+      throw new Error(`This email belongs to a ${registered} account. Select ${registered} to sign in, or use a different email.`);
+    }
+    return {...data, profile};
+  } catch (problem) {
+    await client.auth.signOut({scope: "local"});
+    throw problem;
+  }
 }
 
 export async function requestPasswordReset(client, email) {
@@ -33,6 +57,31 @@ export async function requestPasswordReset(client, email) {
     }),
     "Password recovery could not be started.",
   );
+}
+
+export async function requestEmailVerification(client, email) {
+  return result(
+    await client.auth.signInWithOtp({
+      email: email.trim(),
+      options: {
+        shouldCreateUser: false,
+        emailRedirectTo: appUrl("settings?verify_email=1"),
+      },
+    }),
+    "Verification email could not be sent.",
+  );
+}
+
+export async function confirmEmailVerification(client) {
+  const { data, error } = await client.rpc("confirm_own_email_access");
+  if (error)
+    throw new Error(
+      error.message === "recent_email_proof_required"
+        ? "Open the newest verification link from your email and try again."
+        : "Email verification could not be completed.",
+      { cause: error },
+    );
+  return data;
 }
 
 export async function updatePassword(client, password) {
@@ -64,7 +113,7 @@ export function observeSession(client, callback) {
 export async function loadProfile(client, userId) {
   const { data, error } = await client
     .from("profiles")
-    .select("id,display_name")
+    .select("id,display_name,email_verified_at,account_role")
     .eq("id", userId)
     .single();
   if (error || !data) throw new Error("Profile unavailable.", { cause: error });
@@ -78,7 +127,7 @@ export async function updateDisplayName(client, userId, displayName) {
     .from("profiles")
     .update({ display_name: name })
     .eq("id", userId)
-    .select("id,display_name")
+    .select("id,display_name,email_verified_at,account_role")
     .single();
   if (error || !data)
     throw new Error("Profile update failed.", { cause: error });

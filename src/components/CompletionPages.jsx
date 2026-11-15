@@ -25,7 +25,7 @@ export function AuthExtras({page, navigate, completion, pendingProfile, onUpdate
   if (page === "set-password") return <AuthLayout title="Set a new password." description="Choose a secure password for your account." onNavigate={navigate}>
     {passwordSaved ? <Result status="success" title="Password updated" extra={<Button type="primary" onClick={() => navigate("login")}>Back to sign in</Button>}/> : completion.resetState === "expired" || completion.resetState === "invalid" ? <Result status="warning" title={completion.resetState === "expired" ? "Recovery link expired" : "Recovery link is invalid"} extra={<Button onClick={() => navigate("forgot-password")}>Request another link</Button>}/> : <Form layout="vertical" onFinish={async values=>{setPasswordLoading(true);setPasswordError("");try{await onUpdatePassword(values.password);setPasswordSaved(true)}catch(problem){setPasswordError(problem.message||"Password update failed.")}finally{setPasswordLoading(false)}}}>
       {passwordError&&<Alert type="error" showIcon title="Could not update password" description={passwordError}/>}
-      <Form.Item name="password" label="New password" rules={[{required:true,message:"Enter a new password."},{min:8,message:"Use at least 8 characters."}]}><Input.Password autoComplete="new-password"/></Form.Item>
+      <Form.Item name="password" label="New password" rules={[{required:true,message:"Enter a new password."},{min:12,message:"Use at least 12 characters."}]}><Input.Password autoComplete="new-password"/></Form.Item>
       <Form.Item name="confirm" label="Confirm new password" dependencies={["password"]} rules={[{required:true,message:"Confirm your password."},({getFieldValue})=>({validator:(_,value)=>value===getFieldValue("password")?Promise.resolve():Promise.reject(new Error("Your passwords must match."))})]}><Input.Password autoComplete="new-password"/></Form.Item>
       <Button type="primary" htmlType="submit" block loading={passwordLoading}>{passwordLoading?"Saving password…":"Save new password"}</Button>
     </Form>}
@@ -36,9 +36,23 @@ export function AuthExtras({page, navigate, completion, pendingProfile, onUpdate
   </AuthLayout>;
 }
 
-function SettingsPage({navigate}) {
+function EmailVerificationSettings({user,emailVerification,onRequest,navigate}) {
+  const status=emailVerification?.status||"idle";
+  if(!user) return <section className="pn-completion-panel"><Tag>Signed out</Tag><h2>Email verification</h2><p>Sign in to verify your email address. Verification is optional and does not block account access.</p><Button type="primary" onClick={()=>navigate("login")}>Sign in</Button></section>;
+  if(user.emailVerified==null&&!onRequest) return <section className="pn-completion-panel"><Tag>Preview</Tag><h2>Email verification</h2><p>Verification status is available when the Paninda backend is connected.</p></section>;
+  if(user.emailVerified) return <section className="pn-completion-panel"><Tag color="green">Verified</Tag><h2>Email verification</h2><p><strong>{user.email}</strong> has been verified for this Paninda account.</p>{user.emailVerifiedAt&&<small>Verified {new Intl.DateTimeFormat("en-PH",{dateStyle:"medium",timeStyle:"short"}).format(new Date(user.emailVerifiedAt))}</small>}</section>;
+  return <section className="pn-completion-panel"><Tag color="gold">Not verified</Tag><h2>Email verification</h2><p>Verification is optional. You can continue using Paninda and verify <strong>{user.email}</strong> whenever you are ready.</p>
+    {status==="sent"&&<Alert type="success" showIcon title="Verification link sent" description="Open the newest link in your email on this device. The link expires after one hour."/>}
+    {status==="checking"&&<Alert type="info" showIcon title="Checking your verification link…"/>}
+    {status==="verified"&&<Alert type="success" showIcon title="Email verified"/>}
+    {status==="error"&&<Alert type="error" showIcon title="Email could not be verified" description={emailVerification.error}/>}
+    <Button type="primary" loading={status==="sending"} disabled={!onRequest||status==="checking"} onClick={()=>onRequest?.().catch(()=>{})}>{status==="sending"?"Sending link…":status==="sent"?"Send a new link":"Send verification link"}</Button>
+  </section>;
+}
+
+function SettingsPage({navigate,user,emailVerification,onRequestEmailVerification}) {
   return <div className="pn-completion"><PageHead title="Settings" description="Manage the way Paninda looks and keeps you informed."/>
-    <div className="pn-completion-grid"><section className="pn-completion-panel"><h2>Appearance</h2><p>Switch between light and dark mode.</p><ThemeToggle/></section>
+    <div className="pn-completion-grid"><EmailVerificationSettings user={user} emailVerification={emailVerification} onRequest={onRequestEmailVerification} navigate={navigate}/><section className="pn-completion-panel"><h2>Appearance</h2><p>Switch between light and dark mode.</p><ThemeToggle/></section>
       <section className="pn-completion-panel"><h2>Notifications</h2><p>Choose which updates you receive.</p><Button onClick={() => navigate("notification-settings")}>Notification preferences <ArrowRightOutlined/></Button></section>
       <section className="pn-completion-panel"><h2>About</h2><p>Learn more about shopping and selling with Paninda.</p><Button onClick={()=>navigate("about")}>About Paninda</Button></section></div>
   </div>;
@@ -150,8 +164,8 @@ function MessagesPage({user,seller,threads,stores,onSendMessage,navigate}) {
   </div>;
 }
 
-export default function CompletionPages({page,navigate,completion,update,products,stores,cart,onReserve,user,seller,threads,onSendMessage,paymentQR,onPreviewShopChange}) {
-  if(page==="settings") return <SettingsPage navigate={navigate} completion={completion} update={update}/>;
+export default function CompletionPages({page,navigate,completion,update,products,stores,cart,onReserve,user,seller,threads,onSendMessage,paymentQR,onPreviewShopChange,emailVerification,onRequestEmailVerification}) {
+  if(page==="settings"||page==="seller/settings") return <SettingsPage navigate={navigate} user={user} emailVerification={emailVerification} onRequestEmailVerification={onRequestEmailVerification}/>;
   if(page==="about") return <div className="pn-completion"><PageHead title="About Paninda" description="Paninda connects customers with neighborhood stores."/><div className="pn-completion-grid"><section className="pn-completion-panel"><h2>Shop nearby</h2><p>Browse products, reserve essentials for pickup, and follow each reservation from request to collection.</p></section><section className="pn-completion-panel"><h2>Sell with confidence</h2><p>Manage shop listings, inventory, team access, reservations, payments, and sales from one organized workspace.</p></section></div><Button type="primary" onClick={()=>navigate(seller?"seller/home":"home")}>Back to Home</Button></div>;
   if(page==="notifications"||page==="seller/notifications") return <NotificationsPage navigate={navigate} completion={completion} update={update} seller={seller}/>;
   if(page==="notification-settings"||page==="seller/notification-settings") return <PreferencesPage completion={completion} update={update}/>;

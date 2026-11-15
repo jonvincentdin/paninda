@@ -8,7 +8,7 @@ Paninda is a browser marketplace for neighborhood stores. The active application
 | --- | --- | --- |
 | W0 web foundation | Complete | React/Vite application and responsive frontend |
 | W1 backend | Complete | Supabase M3-M5 schema, generated types, browser service layer, hosted Auth URLs and backend tests |
-| W1 frontend integration | Complete | Auth, discovery, Saved Stores, seller reads/commands and title-only scanning consume the Supabase service layer |
+| W1 frontend integration | Complete; optional-email Auth toggle pending approval | Role-separated Customer/Seller auth with Settings-based email verification, discovery, Saved Stores, seller reads/commands and title-only scanning consume the Supabase service layer |
 | M6 reservations | Not started | Presentation only; no reservation backend has been added |
 
 See [W1 frontend status](docs/W1_FRONTEND_STATUS.md) and [W1 backend status](docs/W1_BACKEND_STATUS.md) for the verified boundaries.

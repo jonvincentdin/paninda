@@ -1,6 +1,7 @@
 import {useCallback, useEffect, useMemo, useState} from "react";
 import {
   backendConfig,
+  confirmEmailVerification,
   getSession,
   getSupabaseClient,
   listSavedStores,
@@ -11,6 +12,7 @@ import {
   loadProfile,
   observeSession,
   requestPasswordReset,
+  requestEmailVerification,
   runSellerCommand,
   searchInventory,
   searchOfferings,
@@ -91,6 +93,7 @@ export default function usePanindaBackend() {
   const [team, setTeam] = useState([]);
   const [history, setHistory] = useState([]);
   const [saved, setSaved] = useState([]);
+  const [emailVerification, setEmailVerification] = useState({status: "idle", error: ""});
   const [loading, setLoading] = useState(enabled);
   const [error, setError] = useState(enabled ? "" : "Supabase is not configured. Showing the local interface preview.");
 
@@ -99,6 +102,9 @@ export default function usePanindaBackend() {
     accountId: session.user.id,
     email: session.user.email,
     name: profile?.display_name || session.user.email?.split("@")[0] || "Paninda member",
+    accountRole: profile?.account_role,
+    emailVerified: Boolean(profile?.email_verified_at),
+    emailVerifiedAt: profile?.email_verified_at || null,
   } : null;
 
   const refreshPublic = useCallback(async () => {
@@ -195,6 +201,36 @@ export default function usePanindaBackend() {
   }, [client, refresh]);
   const logout = useCallback(async () => { await signOut(client); await refreshAccount(null); }, [client, refreshAccount]);
   const recover = useCallback(email => requestPasswordReset(client, email), [client]);
+  const requestVerification = useCallback(async () => {
+    if (!session?.user?.email) throw new Error("Sign in before verifying your email.");
+    setEmailVerification({status: "sending", error: ""});
+    try {
+      await requestEmailVerification(client, session.user.email);
+      setEmailVerification({status: "sent", error: ""});
+    } catch (problem) {
+      setEmailVerification({status: "error", error: problem.message || "Verification email could not be sent."});
+      throw problem;
+    }
+  }, [client, session]);
+  const completeVerification = useCallback(async () => {
+    if (!session?.user) return;
+    setEmailVerification({status: "checking", error: ""});
+    try {
+      await confirmEmailVerification(client);
+      const nextProfile = await loadProfile(client, session.user.id);
+      setProfile(nextProfile);
+      setEmailVerification({status: "verified", error: ""});
+      if (typeof window !== "undefined")
+        window.history.replaceState(null, "", `${window.location.pathname}#/settings`);
+    } catch (problem) {
+      setEmailVerification({status: "error", error: problem.message || "Email verification could not be completed."});
+    }
+  }, [client, session]);
+  useEffect(() => {
+    if (typeof window === "undefined" || !session?.user || !window.location.hash.includes("verify_email=1")) return undefined;
+    const timer = globalThis.setTimeout(() => completeVerification(), 0);
+    return () => globalThis.clearTimeout(timer);
+  }, [completeVerification, session]);
   const changePassword = useCallback(password => updatePassword(client, password), [client]);
   const changeName = useCallback(async name => { const next = await updateDisplayName(client, session.user.id, name); setProfile(next); }, [client, session]);
   const saveStore = useCallback(async (shopId, shouldSave) => {
@@ -219,5 +255,6 @@ export default function usePanindaBackend() {
     publicStores, publicProducts, sellerStores, sellerProducts,
     products: mergeById(publicProducts, sellerProducts), team, history,
     login, register, logout, recover, changePassword, changeName, saveStore, command, scan,
+    emailVerification, requestVerification, completeVerification,
   };
 }

@@ -61,7 +61,7 @@ export default function SellerView({
           <div className="pn-seller-identity">
             <ThemeToggle/>
             <NotificationDropdown notifications={notifications} role="seller" onOpen={(destination) => onSectionChange(destination.replace(/^seller\//, ""))} onRead={onReadNotification} onReadAll={onReadAllNotifications} onPreferences={() => onSectionChange("notification-settings")}/>
-            <Dropdown trigger={["click"]} menu={{items:[{key:"details",label:"Shop details"},{key:"shop-lifecycle",label:"Shop status"},{key:"store-qr",label:"Store QR"},{key:"payments",label:"Payment QR"},{key:"history",label:"Stock history"},{key:"attach-product",label:"Attach catalog product"},{key:"ownership",label:"Ownership transfer"},{key:"reservation-review",label:"Review reservation"},{key:"payment-review",label:"Review payment proof"},{key:"messages",label:"Messages"},{key:"drafts",label:"Drafts"}],onClick:({key})=>onSectionChange(key)}}><Button type="text" aria-label="More seller pages" icon={<EllipsisOutlined/>}/></Dropdown>
+            <Dropdown trigger={["click"]} menu={{items:[{key:"details",label:"Shop details"},{key:"shop-lifecycle",label:"Shop status"},{key:"store-qr",label:"Store QR"},{key:"payments",label:"Payment QR"},{key:"history",label:"Stock history"},{key:"attach-product",label:"Attach catalog product"},{key:"ownership",label:"Ownership transfer"},{key:"reservation-review",label:"Review reservation"},{key:"payment-review",label:"Review payment proof"},{key:"messages",label:"Messages"},{key:"drafts",label:"Drafts"},{key:"settings",label:"Account settings"}],onClick:({key})=>onSectionChange(key)}}><Button type="text" aria-label="More seller pages" icon={<EllipsisOutlined/>}/></Dropdown>
             <Avatar
               size={34}
               style={{ background: "#e8f2ec", color: "#246647" }}
@@ -105,7 +105,7 @@ export default function SellerView({
             <span>{item.label}</span>
           </button>
         ))}
-        <Dropdown trigger={["click"]} placement="topRight" menu={{items: [{key: "shops", label: "Your shops"}, {key: "sales", label: "Sales"}, {key: "team", label: "Team"}, {key: "add-store", label: "Add store"}, {key: "details", label: "Shop details"}, {key: "shop-lifecycle", label: "Shop status"}, {key: "store-qr", label: "Store QR code"}, {key: "history", label: "Stock history"}, {key: "payments", label: "Payment QR"}, {key: "reservation-review", label: "Review reservation"}, {key: "payment-review", label: "Review payment proof"}, {key: "messages", label: "Messages"}, {key: "drafts", label: "Drafts"}], onClick: ({key}) => onSectionChange(key)}}>
+        <Dropdown trigger={["click"]} placement="topRight" menu={{items: [{key: "shops", label: "Your shops"}, {key: "sales", label: "Sales"}, {key: "team", label: "Team"}, {key: "add-store", label: "Add store"}, {key: "details", label: "Shop details"}, {key: "shop-lifecycle", label: "Shop status"}, {key: "store-qr", label: "Store QR code"}, {key: "history", label: "Stock history"}, {key: "payments", label: "Payment QR"}, {key: "reservation-review", label: "Review reservation"}, {key: "payment-review", label: "Review payment proof"}, {key: "messages", label: "Messages"}, {key: "drafts", label: "Drafts"}, {key: "settings", label: "Account settings"}], onClick: ({key}) => onSectionChange(key)}}>
           <button className={["add-store", "details", "store-qr", "history", "payments"].includes(section) ? "active" : ""} aria-label="More store tools"><EllipsisOutlined/><span>More</span></button>
         </Dropdown>
       </nav>

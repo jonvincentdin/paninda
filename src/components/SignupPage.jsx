@@ -19,13 +19,13 @@ export default function SignupPage({
   return (
     <AuthLayout
       title="Create your account."
-      description="A few details, and you’re ready to explore."
+      description="Start now. You can verify your email later in Settings."
       onNavigate={onNavigate}
     >
       <div className="pn-auth-role">
-        <span>Choose your view</span>
+        <span>Account type</span>
         <Segmented
-          aria-label="Account view"
+          aria-label="Account type"
           value={role}
           onChange={onRoleChange}
           options={[
@@ -34,6 +34,9 @@ export default function SignupPage({
           ]}
         />
       </div>
+      <p className="pn-auth-role-note">
+        {role === "seller" ? "Seller accounts manage shops, inventory, and reservations." : "Customer accounts save stores and reserve products."} One email can belong to only one account type; use a different email if you need both.
+      </p>
       <Form
         name="pn-signup"
         layout="vertical"
@@ -61,16 +64,17 @@ export default function SignupPage({
         >
           <Input placeholder="you@example.com" autoComplete="email" />
         </Form.Item>
+        <p className="pn-auth-field-note">Email verification is optional and does not block account access.</p>
         <Form.Item
           name="password"
           label="Password"
           rules={[
             { required: true, message: "Enter your password." },
-            { min: 8, message: "Use at least 8 characters." },
+            { min: 12, message: "Use at least 12 characters." },
           ]}
         >
           <Input.Password
-            placeholder="At least 8 characters"
+            placeholder="At least 12 characters"
             autoComplete="new-password"
           />
         </Form.Item>
