@@ -27,6 +27,15 @@ export async function signUp(client, { email, password, role }) {
       ? "An account already uses this email. Sign in with its registered account type, or use a different email."
       : "Account creation failed.", {cause: response.error});
   }
+  if (!response.data.session) {
+    try {
+      const signedIn = await signIn(client, {email, password, role: selectedRole});
+      return {...signedIn, existingAccount: true};
+    } catch (problem) {
+      if (response.data.user?.identities?.length === 0) throw problem;
+      throw new Error("Paninda could not start your new account session.", {cause: problem});
+    }
+  }
   return response.data;
 }
 

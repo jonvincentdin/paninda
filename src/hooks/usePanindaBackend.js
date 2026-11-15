@@ -194,7 +194,7 @@ export default function usePanindaBackend() {
   const register = useCallback(async values => {
     const data = await signUp(client, values);
     if (data.session) {
-      await updateDisplayName(client, data.user.id, values.name);
+      if (!data.existingAccount) await updateDisplayName(client, data.user.id, values.name);
       await refresh(data.session);
     }
     return data;

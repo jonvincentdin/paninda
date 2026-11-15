@@ -151,12 +151,38 @@ test("signup persists the selected account type in trusted profile input", async
     auth: {
       signUp: async value => {
         request = value;
-        return {data: {user: {id: "user-1"}, session: null}, error: null};
+        return {data: {user: {id: "user-1"}, session: {access_token: "token"}}, error: null};
       },
     },
   }, {email: " seller@example.com ", password: "long-password", role: "seller"});
   assert.equal(request.email, "seller@example.com");
   assert.deepEqual(request.options.data, {account_role: "seller"});
+});
+
+test("signup with existing credentials signs in and returns the active session", async () => {
+  let passwordSignIn = 0;
+  const query = {
+    select() { return this; },
+    eq() { return this; },
+    async single() {
+      return {data: {id: "user-1", display_name: "Jon", email_verified_at: null, account_role: "customer"}, error: null};
+    },
+  };
+  const client = {
+    auth: {
+      signUp: async () => ({data: {user: {id: "user-1", identities: []}, session: null}, error: null}),
+      signInWithPassword: async () => {
+        passwordSignIn += 1;
+        return {data: {user: {id: "user-1"}, session: {access_token: "active"}}, error: null};
+      },
+      signOut: async () => ({data: {}, error: null}),
+    },
+    from: () => query,
+  };
+  const result = await signUp(client, {email: "jon@example.com", password: "long-password", role: "customer"});
+  assert.equal(result.session.access_token, "active");
+  assert.equal(result.existingAccount, true);
+  assert.equal(passwordSignIn, 1);
 });
 
 test("sign-in rejects a valid account used through the wrong role", async () => {

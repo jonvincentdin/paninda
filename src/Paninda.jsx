@@ -397,7 +397,7 @@ function PanindaApp() {
               setPendingProfile({name:values.name,email:values.email,role:authRole});
               if (backend.enabled && !result?.session) throw new Error("Your account was created, but Paninda could not start the session. Sign in to continue.");
               navigate(authRole === "seller" ? "seller/home" : "home", {authenticated: true});
-              message.success("Account created. You can verify your email later in Settings.");
+              message.success(result?.existingAccount ? "Welcome back to Paninda." : "Account created. You can verify your email later in Settings.");
             }}
           />
         ) : page === "forgot-password" ? (
