@@ -395,13 +395,9 @@ function PanindaApp() {
             onSubmit={async values => {
               const result = backend.enabled ? await backend.register({...values, role: authRole}) : null;
               setPendingProfile({name:values.name,email:values.email,role:authRole});
-              if (result?.session) {
-                navigate(authRole === "seller" ? "seller/home" : "home", {authenticated: true});
-                message.success("Account created. You can verify your email later in Settings.");
-                return;
-              }
-              updateCompletion({confirmState:"pending"});
-              navigate("check-email");
+              if (backend.enabled && !result?.session) throw new Error("Your account was created, but Paninda could not start the session. Sign in to continue.");
+              navigate(authRole === "seller" ? "seller/home" : "home", {authenticated: true});
+              message.success("Account created. You can verify your email later in Settings.");
             }}
           />
         ) : page === "forgot-password" ? (
