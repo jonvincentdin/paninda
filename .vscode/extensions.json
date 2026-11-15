@@ -1,9 +1,0 @@
-{
-  "recommendations": [
-    "dbaeumer.vscode-eslint",
-    "esbenp.prettier-vscode",
-    "editorconfig.editorconfig",
-    "expo.vscode-expo-tools",
-    "redhat.vscode-yaml"
-  ]
-}

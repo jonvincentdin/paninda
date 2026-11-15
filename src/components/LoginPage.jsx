@@ -1,0 +1,92 @@
+import { Button, Form, Input, Segmented } from "antd";
+import { ArrowRightOutlined } from "@ant-design/icons";
+import { useState } from "react";
+import AuthLayout from "./AuthLayout.jsx";
+export default function LoginPage({
+  role,
+  onRoleChange,
+  onNavigate,
+  onSubmit,
+}) {
+  const [submitting, setSubmitting] = useState(false);
+  const submit = (values) => {
+    setSubmitting(true);
+    window.setTimeout(() => {
+      setSubmitting(false);
+      onSubmit({ ...values, name: role === "seller" ? "Jamie Cruz" : "Alex Reyes" });
+    }, 250);
+  };
+  return (
+    <AuthLayout
+      title="Welcome back."
+      description="Sign in to keep your neighborhood close."
+      onNavigate={onNavigate}
+    >
+      <div className="pn-auth-role">
+        <span>Sign in as</span>
+        <Segmented
+          aria-label="Account view"
+          value={role}
+          onChange={onRoleChange}
+          options={[
+            { value: "customer", label: "Customer" },
+            { value: "seller", label: "Seller" },
+          ]}
+        />
+      </div>
+      <Form
+        name="pn-login"
+        layout="vertical"
+        requiredMark={false}
+        size="large"
+        onFinish={submit}
+      >
+        <Form.Item
+          name="email"
+          label="Email address"
+          rules={[
+            { required: true, message: "Enter your email address." },
+            { type: "email", message: "Enter a valid email address." },
+          ]}
+        >
+          <Input autoComplete="email" placeholder="you@example.com" />
+        </Form.Item>
+        <Form.Item
+          name="password"
+          label="Password"
+          rules={[
+            { required: true, message: "Enter your password." },
+            { min: 8, message: "Use at least 8 characters." },
+          ]}
+        >
+          <Input.Password
+            autoComplete="current-password"
+            placeholder="At least 8 characters"
+          />
+        </Form.Item>
+        <div className="pn-auth-recovery">
+          <Button type="link" onClick={() => onNavigate("forgot-password")}>
+            Forgot password?
+          </Button>
+        </div>
+        <Button
+          type="primary"
+          htmlType="submit"
+          block
+          icon={<ArrowRightOutlined />}
+          iconPlacement="end"
+          loading={submitting}
+        >
+          {submitting ? "Signing in…" : "Sign in"}
+        </Button>
+      </Form>
+      <p className="pn-auth-route-link">
+        New to Paninda?{" "}
+        <Button type="link" onClick={() => onNavigate("signup")}>
+          Create an account
+        </Button>
+      </p>
+      <Button type="link" onClick={() => onNavigate("home")}>Continue browsing</Button>
+    </AuthLayout>
+  );
+}

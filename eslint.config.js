@@ -1,19 +1,27 @@
-const { defineConfig } = require('eslint/config');
-const expoConfig = require('eslint-config-expo/flat');
-const prettierConfig = require('eslint-config-prettier/flat');
+import js from '@eslint/js'
+import globals from 'globals'
+import reactHooks from 'eslint-plugin-react-hooks'
+import reactRefresh from 'eslint-plugin-react-refresh'
+import { defineConfig, globalIgnores } from 'eslint/config'
 
-module.exports = defineConfig([
+export default defineConfig([
+  globalIgnores([
+    'dist',
+    'src/components/charts/**',
+    'src/components/shimmering-text.jsx',
+    'src/components/ui/**',
+    'src/lib/utils.js',
+  ]),
   {
-    ignores: [
-      'dist/**',
-      'coverage/**',
-      '.expo/**',
-      '.work/**',
-      '.taste-skill/**',
-      '.agents/skills/**',
-      'expo-env.d.ts',
+    files: ['**/*.{js,jsx}'],
+    extends: [
+      js.configs.recommended,
+      reactHooks.configs.flat.recommended,
+      reactRefresh.configs.vite,
     ],
+    languageOptions: {
+      globals: globals.browser,
+      parserOptions: { ecmaFeatures: { jsx: true } },
+    },
   },
-  expoConfig,
-  prettierConfig,
-]);
+])
