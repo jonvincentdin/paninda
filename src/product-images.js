@@ -1,4 +1,4 @@
-import catalogSheet from "../../tester/src/2 - paninda/assets/catalog-sheet.png";
+import catalogSheet from "./assets/catalog-sheet.png";
 export {catalogSheet};
 export const productTiles = {p1: 0, p2: 1, p3: 2, p4: 3, p5: 4, p6: 5, p7: 6, p8: 7};
 

@@ -1,0 +1,14 @@
+# Apply with the CLI using this file as a temporary workdir's supabase/config.toml.
+# Explicit target: Paninda development only. Other hosted settings stay unchanged.
+project_id = "paninda-development"
+
+[auth]
+site_url = "http://127.0.0.1:5173/#/login"
+additional_redirect_urls = [
+  "http://127.0.0.1:5173/#/set-password",
+  "http://localhost:5173/#/set-password",
+]
+minimum_password_length = 12
+
+[auth.email]
+enable_confirmations = true

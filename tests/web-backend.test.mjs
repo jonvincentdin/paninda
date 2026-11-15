@@ -1,0 +1,99 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import { readBackendConfig } from "../src/lib/supabase/config.js";
+import { parseCode } from "../src/lib/supabase/codes.js";
+import { literalSearch } from "../src/lib/supabase/discovery.js";
+import { searchProductByPhoto } from "../src/lib/supabase/recognition.js";
+import { runSellerCommand } from "../src/lib/supabase/seller.js";
+
+test("public backend configuration never requires a secret key", () => {
+  const config = readBackendConfig({
+    VITE_SUPABASE_URL: "https://example.supabase.co",
+    VITE_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_fixture",
+    VITE_PRODUCT_RECOGNITION_URL: "http://127.0.0.1:9411/recognize",
+  });
+  assert.equal(config.supabaseReady, true);
+  assert.equal(config.recognitionReady, true);
+  assert.equal("serviceRoleKey" in config, false);
+});
+
+test("barcode and Paninda codes are parsed without accepting foreign origins", () => {
+  assert.deepEqual(parseCode("04800000000002"), {
+    kind: "barcode",
+    barcode: "04800000000002",
+  });
+  assert.equal(
+    parseCode(
+      "https://attacker.invalid/product?id=20000000-0000-4000-8000-000000000001",
+      "https://paninda.test",
+    ),
+    null,
+  );
+});
+
+test("discovery search escapes PostgREST wildcard characters", () => {
+  assert.equal(literalSearch("  rice%_\\  "), "rice\\%\\_\\\\");
+});
+
+test("photo recognition sends shop scope and accepts title-only results", async () => {
+  let request;
+  const result = await searchProductByPhoto({
+    image: new Blob(["photo"], { type: "image/jpeg" }),
+    accessToken: "fixture-token",
+    shopId: "10000000-0000-4000-8000-000000000001",
+    endpoint: "https://recognition.invalid/recognize",
+    fetchImpl: async (url, init) => {
+      request = { url, init };
+      return new Response(JSON.stringify({ title: "Jasmine rice" }), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      });
+    },
+  });
+  assert.deepEqual(result, { title: "Jasmine rice" });
+  assert.equal(request.init.headers.Authorization, "Bearer fixture-token");
+  assert.equal(
+    request.init.body.get("shop_id"),
+    "10000000-0000-4000-8000-000000000001",
+  );
+});
+
+test("photo recognition rejects response fields that could prefill products", async () => {
+  await assert.rejects(
+    searchProductByPhoto({
+      image: new Blob(["photo"]),
+      endpoint: "https://recognition.invalid/recognize",
+      fetchImpl: async () =>
+        new Response(JSON.stringify({ title: "Rice", price: 5000 })),
+    }),
+    /invalid response/,
+  );
+});
+
+test("seller mutations preserve actor guard and idempotency arguments", async () => {
+  let call;
+  const client = {
+    rpc: async (name, args) => {
+      call = { name, args };
+      return { data: { quantity: 12 }, error: null };
+    },
+  };
+  const data = await runSellerCommand(client, {
+    shopId: "10000000-0000-4000-8000-000000000001",
+    action: "adjust_stock",
+    payload: { delta: 2 },
+    operationId: "30000000-0000-4000-8000-000000000001",
+    actorId: "00000000-0000-4000-8000-000000000001",
+  });
+  assert.deepEqual(data, { quantity: 12 });
+  assert.equal(call.name, "seller_command");
+  assert.equal(
+    call.args.p_expected_actor,
+    "00000000-0000-4000-8000-000000000001",
+  );
+  assert.equal(
+    call.args.p_operation_id,
+    "30000000-0000-4000-8000-000000000001",
+  );
+});

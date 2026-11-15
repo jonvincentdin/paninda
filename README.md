@@ -1,16 +1,52 @@
-# React + Vite
+# Paninda
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Paninda is a browser marketplace for neighborhood stores. The active application is React/Vite, with Supabase providing authentication, row-level authorization, discovery, Saved Stores, seller roles, inventory and audit-safe mutations.
 
-Currently, two official plugins are available:
+## Milestone status
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Track | Status | Evidence |
+| --- | --- | --- |
+| W0 web foundation | Complete | React/Vite application and responsive frontend |
+| W1 backend | Complete | Supabase M3-M5 schema, generated types, browser service layer, hosted Auth URLs and backend tests |
+| W1 frontend integration | Pending | Existing screens still need to consume the live service layer instead of local fixtures |
+| M6 reservations | Not started | Presentation only; no reservation backend has been added |
 
-## React Compiler
+See [W1 backend status](docs/W1_BACKEND_STATUS.md) for the verified boundary.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Setup
 
-## Expanding the ESLint configuration
+```powershell
+npm.cmd install
+Copy-Item .env.example .env.local
+npm.cmd run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Set only the public project URL and publishable key in `.env.local`. Never expose a Supabase secret or service-role key in `VITE_*` configuration.
+
+## Supabase CLI
+
+The repository pins Supabase CLI `2.122.0`. The development project is `paninda-development` (`wpmcwstoyzrcucmlxhgg`). Verify the target before any write:
+
+```powershell
+npx.cmd supabase login
+npx.cmd supabase link --project-ref wpmcwstoyzrcucmlxhgg
+npm.cmd run db:dry-run
+npm.cmd run db:lint
+npm.cmd run db:types
+```
+
+The seven M3-M5 migrations are under `supabase/migrations`. Shared migrations are immutable; use a reviewed forward migration for future changes.
+
+## Backend verification
+
+```powershell
+npm.cmd run backend:check
+```
+
+This runs ESLint, browser-backend contract tests, PostgreSQL RLS/integrity tests and the production Vite build. `npm.cmd run db:dry-run` and `npm.cmd run db:lint` add live Supabase CLI verification.
+
+## Product photo search
+
+`services/recognition` contains the PaddleClas PP-ShiTuV2 search-only service. It returns only a catalog title or `null`; it cannot create products, prefill product forms, publish offerings or change stock. Product creation remains manual.
+
+The model weights and isolated Python runtime are external development assets. Follow [the recognition service guide](services/recognition/README.md) to run it locally. Public hosting and real-product accuracy remain release work.
